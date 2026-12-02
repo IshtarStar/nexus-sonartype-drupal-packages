@@ -18,14 +18,14 @@ flowchart LR
     project -->|zuerst| groupRepo
     project -->|falls das Paket fehlt| drupalProxy
     drupalProxy --> drupal["Drupal.org"]
-    packagistProxy --> packagist["Packagist"]
+    packagistProxy --> adapter["Metadatenadapter"] --> packagist["Packagist"]
 ```
 
-**Bekannter Downloadfehler:** Mit Packagist als Gruppenmitglied erzeugte Nexus auf 3.96.3-01 und 3.98.3-01 im Test für Drupal Scaffold 11.4.14 einen Archivpfad mit der Version 11.4.9. Der Download endete mit HTTP 404. [Testergebnisse](NEXUS-ADMIN-DE.md#geltungsbereich)
+Der Adapter ergänzt die pro Version verkürzt gelieferten Packagist-Metadaten. Ohne ihn erzeugte die Nexus-Gruppe für Drupal Scaffold 11.4.14 einen Archivpfad mit der Version 11.4.9. Composer erhielt beim Download HTTP 404. [Testergebnisse](NEXUS-ADMIN-DE.md#geltungsbereich)
 
 ## In Nexus einrichten
 
-1. Verwende euer vorhandenes Hosted-Repository für eigene Composer-Pakete. Im Schema heißt es `composer-hosted`. Lege für Drupal und Packagist jeweils einen `composer (proxy)` an. Setze **Remote storage** für Drupal auf `https://packages.drupal.org/files/packages/8/` und für Packagist auf `https://repo.packagist.org/`.
+1. Verwende euer vorhandenes Hosted-Repository für eigene Composer-Pakete. Im Schema heißt es `composer-hosted`. Lege für Drupal und Packagist jeweils einen `composer (proxy)` an. Setze **Remote storage** für Drupal auf `https://packages.drupal.org/files/packages/8/`. Für Packagist trägst du die Adresse des Metadatenadapters aus Sicht von Nexus ein. Im Compose-Test läuft er im selben Netzwerk-Namespace unter `http://127.0.0.1:18097/`. Bei einer bestehenden Instanz starte zuerst den Adapter und erlaube seine Adresse im Nexus-SSRF-Schutz. [Adapter einrichten](NEXUS-COMPOSER.md)
 2. Weise dem Drupal-Proxy die Routing-Regel `composer-drupal-stable` zu. Sie filtert Dev-Branches und lässt Composer `drupal/core` über Packagist beziehen. [Routing-Regel mit den drei Matchern](NEXUS-ADMIN-DE.md#1-routing-regel-für-stabile-drupal-releases-anlegen)
 3. Lege `composer-php` als `composer (group)` an. Wähle zuerst euer Hosted-Repository und dann den Packagist-Proxy als Mitglieder.
 4. Falls Nexus eine Anmeldung verlangt, gib Entwicklung und CI `browse` und `read` auf die Gruppe und den Drupal-Proxy.

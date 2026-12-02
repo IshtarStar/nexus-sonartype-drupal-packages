@@ -92,9 +92,6 @@ def configure_access(nexus):
     if not anonymous["enabled"]:
         nexus.request("PUT", API + "security/anonymous", {**anonymous, "enabled": True})
 
-    if README_LAYOUT:
-        return
-
     host = urlsplit(PACKAGIST).hostname
     if not host:
         raise ValueError("PACKAGIST_REMOTE_URL muss eine absolute URL mit Host sein.")
