@@ -79,8 +79,10 @@
   "scripts": {
     "demo-install": [
       "@composer install --prefer-dist",
-      "@demo-site-install"
+      "@demo-site-install",
+      "@demo-smoke-test"
     ],
-    "demo-site-install": "@php web/core/scripts/drupal install standard --no-interaction --site-name=Nexus-Drupal-Demo"
+    "demo-site-install": "@php web/core/scripts/drupal install standard --no-interaction --site-name=Nexus-Drupal-Demo",
+    "demo-smoke-test": "sh smoke-test.sh"
   }
 }

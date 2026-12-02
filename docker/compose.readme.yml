@@ -7,6 +7,7 @@ services:
   composer-test:
     volumes:
       - ./composer-nexus-demo/composer.json:/demo/composer.json:ro
+      - ./composer-nexus-demo/smoke-test.sh:/demo/smoke-test.sh:ro
     environment:
       DEMO_MANIFEST: /demo/composer.json
       NEXUS_GROUP_URL: http://nexus:8081/repository/composer-php/

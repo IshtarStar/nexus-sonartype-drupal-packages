@@ -46,16 +46,16 @@ Ersetze die bisherigen Drupal- und Packagist-Einträge in der Projekt-`composer.
 
 ## Vollständige Drupal-Demo installieren
 
-Die Demo verwendet Drupal 11 mit der Paketstruktur von `drupal/recommended-project`, dem Scaffold-Plugin und dem Modul `drupal/nbsp`. Du brauchst Composer 2 und PHP mit den von Drupal geforderten Erweiterungen sowie `pdo_sqlite`. [Demo-Konfiguration](composer-nexus-demo/composer.json)
+Die Demo verwendet Drupal 11 mit der Paketstruktur von `drupal/recommended-project`, dem Scaffold-Plugin und dem Modul `drupal/nbsp`. Du brauchst Composer 2 und PHP mit den von Drupal geforderten Erweiterungen sowie `pdo_sqlite`. Der Smoke-Test verwendet `sh` und `curl`. [Demo-Konfiguration](composer-nexus-demo/composer.json)
 
-Kopiere für eure Instanz die Demo-`composer.json` in ein leeres Verzeichnis und ersetze dort `nexus.example.org` in beiden Repository-URLs durch euren Nexus-Host. Führe in diesem Verzeichnis aus:
+Kopiere für eure Instanz die Dateien `composer.json` und `smoke-test.sh` aus `composer-nexus-demo/` in ein leeres Verzeichnis und ersetze in der JSON-Datei `nexus.example.org` in beiden Repository-URLs durch euren Nexus-Host. Führe in diesem Verzeichnis aus:
 
 ```bash
 composer demo-install
 php -S 127.0.0.1:8888 -t web web/.ht.router.php
 ```
 
-`composer demo-install` lädt die Pakete über Nexus, erzeugt den Webroot `web/` und installiert das Standardprofil mit SQLite. Beim ersten Aufruf zeigt der Installer die lokalen Admin-Zugangsdaten an. Öffne anschließend **http://127.0.0.1:8888/**. Das neu erzeugte Lockfile enthält eure Nexus-URLs. Für `drupal/nbsp` führt die Archiv-URL über `composer-drupal`, für Core und Scaffold über `composer-php`.
+`composer demo-install` lädt die Pakete über Nexus, erzeugt den Webroot `web/` und installiert das Standardprofil mit SQLite. Anschließend startet der Smoke-Test kurz einen lokalen PHP-Webserver und prüft HTTP 200 und den Site-Namen auf der Startseite. Mit `composer demo-smoke-test` kannst du ihn jederzeit wiederholen. Beim ersten Aufruf zeigt der Installer die lokalen Admin-Zugangsdaten an. Öffne anschließend **http://127.0.0.1:8888/**. Das neu erzeugte Lockfile enthält eure Nexus-URLs. Für `drupal/nbsp` führt die Archiv-URL über `composer-drupal`, für Core und Scaffold über `composer-php`.
 
 ## Automatisierter Integrationstest
 

@@ -7,7 +7,6 @@ export NEXUS_GROUP_URL="${NEXUS_GROUP_URL%/}/" NEXUS_DRUPAL_URL="${NEXUS_DRUPAL_
 demo_manifest=${DEMO_MANIFEST:-"$(cd "$(dirname "$0")/../composer-nexus-demo" && pwd)/composer.json"}
 workdir=$(mktemp -d)
 cleanup() {
-    if [ -n "${web_pid:-}" ]; then kill "$web_pid" 2>/dev/null || true; fi
     chmod -R u+w "$workdir"
     rm -rf "$workdir"
 }
@@ -40,6 +39,7 @@ composer --no-cache --no-interaction create-project --prefer-dist --no-install \
 cd site
 # Die Demo liefert Projektlayout, Abhängigkeiten und Installationsskript.
 cp "$demo_manifest" composer.json
+cp "$(dirname "$demo_manifest")/smoke-test.sh" .
 php <<'PHP'
 <?php
 $project = json_decode(file_get_contents('composer.json'), false, 512, JSON_THROW_ON_ERROR);
@@ -82,10 +82,4 @@ PHP
 
 test -f web/index.php
 composer --no-interaction demo-site-install -- --quiet
-php -S 127.0.0.1:18765 -t web > "$workdir/php-server.log" 2>&1 &
-web_pid=$!
-status=$(curl --fail --silent --show-error --retry 8 --retry-connrefused --max-time 20 \
-    http://127.0.0.1:18765/ -o "$workdir/home.html" --write-out "%{http_code}")
-[ "$status" = 200 ]
-grep -q 'Nexus-Drupal-Demo' "$workdir/home.html"
-echo "Drupal mit SQLite installiert. Die Startseite enthält den konfigurierten Site-Namen."
+composer --no-interaction demo-smoke-test
