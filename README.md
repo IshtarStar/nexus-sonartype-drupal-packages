@@ -1,10 +1,12 @@
-# Packagist und Drupal in Sonatype Nexus trennen
+# Drupal 11 mit Composer und Sonatype Nexus
 
-Trage im Projekt zwei Composer-Quellen ein. Die Gruppe `composer-php` bündelt eure eigenen Pakete und Packagist. Der separate Proxy `composer-drupal` liefert stabile Drupal-Module.
+Dieses Repository enthält eine vollständige Drupal-11-Demo. Composer bezieht alle Paketarchive über zwei Nexus-URLs. Die Gruppe `composer-php` liefert Pakete von Packagist und intern bereitgestellte ZIPs. Der Proxy `composer-drupal` liefert Drupal-Module wie `drupal/nbsp`. Entwicklung und CI verwenden dieselbe Paketkonfiguration. [Demo-Projekt](composer-nexus-demo/composer.json)
+
+**Warum braucht die Demo diesen „Umweg“?** Die zwei URLs trennen die Paketquellen. Der zusätzliche Adapter ist wegen eines Fehlers in der getesteten Nexus-Version nötig. Packagist lässt in seinen Versionslisten Felder weg, deren Wert sich seit der vorherigen Version nicht geändert hat. Mit Packagist als direktem Gruppenmitglied wählte Composer für Drupal Scaffold `11.4.14`, doch Nexus lieferte einen Downloadpfad für `11.4.9`. Die Installation brach mit HTTP 404 ab. Der Adapter vervollständigt die Metadaten jeder Version, bevor Nexus daraus die Archiv-URLs bildet. So können interne ZIPs und Packagist-Pakete über dieselbe Gruppe laufen. [Fehlgeschlagener Lauf](https://github.com/IshtarStar/nexus-sonartype-drupal-packages/actions/runs/46857647399/job/143380397043) · [Erfolgreicher Lauf mit Adapter](https://github.com/IshtarStar/nexus-sonartype-drupal-packages/actions/runs/46858856802/job/143382465008)
 
 ## Schema der Paketquellen
 
-Die Drupal-Demo und GitHub Actions verwenden die Basisdatei zusammen mit dem Override für die beiden Composer-Quellen. [docker-compose.yml](docker-compose.yml) · [docker/compose.readme.yml](docker/compose.readme.yml)
+Die durchgezogenen Pfeile zeigen, wo Composer und Nexus nach Paketen suchen. Der gestrichelte Pfeil zeigt den Upload zu Beginn des Integrationstests. Der Dienst `bootstrap` legt die beiden ZIPs im Hosted-Repository ab, bevor `composer-test` die Drupal-Installation startet.
 
 ```mermaid
 flowchart LR
@@ -25,18 +27,9 @@ flowchart LR
     packagistProxy --> adapter["metadata<br/>127.0.0.1:18097"] --> packagist["Packagist"]
 ```
 
-Der Adapter ergänzt die pro Version verkürzt gelieferten Packagist-Metadaten. Ohne ihn erzeugte die Nexus-Gruppe für Drupal Scaffold 11.4.14 einen Archivpfad mit der Version 11.4.9. Composer erhielt beim Download HTTP 404. [Testergebnisse](NEXUS-ADMIN-DE.md#geltungsbereich)
+## Paketauflösung in Composer
 
-## In Nexus einrichten
-
-1. Verwende euer vorhandenes Hosted-Repository für eigene Composer-Pakete. Im Schema heißt es `composer-hosted`. Lege für Drupal und Packagist jeweils einen `composer (proxy)` an. Setze **Remote storage** für Drupal auf `https://packages.drupal.org/files/packages/8/`. Für Packagist trägst du die Adresse des Metadatenadapters aus Sicht von Nexus ein. Im Compose-Test läuft er im selben Netzwerk-Namespace unter `http://127.0.0.1:18097/`. Bei einer bestehenden Instanz starte zuerst den Adapter und erlaube seine Adresse im Nexus-SSRF-Schutz. [Adapter einrichten](NEXUS-COMPOSER.md)
-2. Weise dem Drupal-Proxy die Routing-Regel `composer-drupal-stable` zu. Sie filtert Dev-Branches und lässt Composer `drupal/core` über Packagist beziehen. [Routing-Regel mit den drei Matchern](NEXUS-ADMIN-DE.md#1-routing-regel-für-stabile-drupal-releases-anlegen)
-3. Lege `composer-php` als `composer (group)` an. Wähle zuerst euer Hosted-Repository und dann den Packagist-Proxy als Mitglieder.
-4. Falls Nexus eine Anmeldung verlangt, gib Entwicklung und CI `browse` und `read` auf die Gruppe und den Drupal-Proxy.
-
-## Im Projekt verwenden
-
-Ersetze die bisherigen Drupal- und Packagist-Einträge in der Projekt-`composer.json` durch diese Konfiguration und passe den Hostnamen an. Composer fragt die Gruppe zuerst ab. Findet es dort keinen Eintrag für den Paketnamen, fragt es den Drupal-Proxy. Die letzte Zeile deaktiviert das öffentliche Standard-Repository.
+Die Reihenfolge in der `composer.json` bestimmt, welches Repository Composer für einen Paketnamen verwendet. Composer fragt zuerst `composer-php` ab. Innerhalb dieser Gruppe hat `composer-hosted` Vorrang vor dem Packagist-Proxy. Fehlt der Paketname in der Gruppe, fragt Composer den separaten Drupal-Proxy ab. Der Eintrag `packagist.org: false` deaktiviert den direkten Zugriff auf das öffentliche Standard-Repository. `nexus.example.org` steht im Beispiel für den Host der jeweiligen Nexus-Instanz.
 
 ```json
 {
@@ -48,33 +41,40 @@ Ersetze die bisherigen Drupal- und Packagist-Einträge in der Projekt-`composer.
 }
 ```
 
-## Vollständige Drupal-Demo installieren
+Im Lockfile macht das Feld `dist.url` die Zuordnung sichtbar. Für `drupal/core` und `drupal/core-composer-scaffold` beginnt der Archivpfad mit `/repository/composer-php/`. Für das Zusatzmodul `drupal/nbsp` beginnt er mit `/repository/composer-drupal/`. [Demo-Lockfile](composer-nexus-demo/composer.lock)
 
-Die Demo verwendet Drupal 11 mit der Paketstruktur von `drupal/recommended-project`, dem Scaffold-Plugin und dem Modul `drupal/nbsp`. Du brauchst Composer 2 und PHP mit den von Drupal geforderten Erweiterungen sowie `pdo_sqlite`. Der Smoke-Test verwendet `sh` und `curl`. [Demo-Konfiguration](composer-nexus-demo/composer.json)
+### Konfiguration der Proxys
 
-Lade vor der Installation beide ZIPs unter **Upload → composer-hosted** in euren Nexus. Sie enthalten die kompilierten Bibliotheken und jeweils eine `composer.json` mit Paketname und Version. Die Demo bezieht beide Archive über `composer-php`.
+Der Drupal-Proxy verwendet `https://packages.drupal.org/files/packages/8/` als Remote-URL. Dort liegen die Paketmetadaten, die Nexus unter `p2/` abruft. Die Routing-Regel `composer-drupal-stable` sperrt auf diesem Proxy die Metadaten der Dev-Branches sowie die Metadaten und Archive von `drupal/core`. Die Demo bezieht Core über Packagist. [Routing-Regel und Pfade](NEXUS-ADMIN-DE.md#1-routing-regel-für-stabile-drupal-releases-anlegen)
+
+Im Compose-Aufbau teilen sich Nexus und der Adapter einen Netzwerk-Namespace. Nexus erreicht den Adapter deshalb unter `http://127.0.0.1:18097/`. Der SSRF-Schutz erlaubt diese interne Adresse. Bei aktiviertem Zugriffsschutz benötigen die Konten für Entwicklung und CI die Rechte `browse` und `read` auf `composer-php` und `composer-drupal`. [Nexus-Konfiguration](docker/configure_nexus.py) · [Alternative mit einer gemeinsamen URL](NEXUS-ADMIN-DE.md)
+
+## Bibliotheken im Hosted-Repository
+
+Beide ZIPs enthalten die Bibliotheksdateien und eine `composer.json` mit Paketname, Version und Typ `drupal-library`. In einer bestehenden Instanz stehen die Pakete nach dem Upload unter **Upload → composer-hosted** über die Gruppen-URL zur Verfügung. Composer installiert sie in die folgenden Verzeichnisse.
 
 | Hosted-ZIP | Quelle | Installationspfad |
 | --- | --- | --- |
 | [noli42/chosen 3.1.4](composer-nexus-demo/hosted/noli42-chosen-3.1.4.zip) | [Chosen-Release](https://github.com/noli42/chosen/releases/tag/3.1.4) | `web/libraries/chosen/` |
 | [ckeditor-plugin/link 4.22.1](composer-nexus-demo/hosted/ckeditor-plugin-link-4.22.1.zip) | [CKEditor-4-Plugin](https://download.ckeditor.com/link/releases/link_4.22.1.zip) | `web/libraries/link/` |
 
-Das Link-Plugin gehört zu CKEditor 4. Die Drupal-11-Demo prüft seine Bereitstellung als Bibliothek.
+Das Link-Plugin gehört zu CKEditor 4. Die Demo prüft, dass die Plugin-Dateien im Drupal-Projekt verfügbar sind. Eine Integration in den Editor von Drupal 11 ist kein Bestandteil des Tests.
 
-Kopiere für eure Instanz die Dateien `composer.json` und `smoke-test.sh` aus `composer-nexus-demo/` in ein leeres Verzeichnis und ersetze in der JSON-Datei `nexus.example.org` in beiden Repository-URLs durch euren Nexus-Host. Führe in diesem Verzeichnis aus:
+## Lokale Drupal-Demo
 
-```bash
-composer demo-install
-php -S 127.0.0.1:8888 -t web web/.ht.router.php
-```
+Die Demo basiert auf `drupal/recommended-project`. Sie benötigt Composer 2, PHP mit den von Drupal geforderten Erweiterungen und `pdo_sqlite`. Der Smoke-Test verwendet `sh` und `curl`. Für eine frische Installation auf einer eigenen Nexus-Instanz genügen die Demo-Dateien `composer.json` und `smoke-test.sh` in einem leeren Projektverzeichnis. Beide Repository-URLs enthalten dabei den eigenen Nexus-Host. So entsteht bei der ersten Installation ein Lockfile mit den Archiv-URLs dieser Instanz.
 
-`composer demo-install` lädt die Pakete über Nexus, erzeugt den Webroot `web/` und installiert das Standardprofil mit SQLite. Anschließend startet der Smoke-Test kurz einen lokalen PHP-Webserver und prüft HTTP 200 und den Site-Namen auf der Startseite. Mit `composer demo-smoke-test` kannst du ihn jederzeit wiederholen. Beim ersten Aufruf zeigt der Installer die lokalen Admin-Zugangsdaten an. Öffne anschließend **http://127.0.0.1:8888/**. Das neu erzeugte Lockfile enthält eure Nexus-URLs. Für `drupal/nbsp` führt die Archiv-URL über `composer-drupal`, für Core und Scaffold über `composer-php`.
+| Befehl im Projektverzeichnis | Ergebnis |
+| --- | --- |
+| `composer demo-install` | Composer lädt die Pakete, das Scaffold-Plugin erzeugt den Webroot `web/` und der Drupal-Installer richtet das Standardprofil mit SQLite ein. Bei der ersten Installation gibt er die lokalen Admin-Zugangsdaten aus. Anschließend läuft der Smoke-Test. |
+| `composer demo-smoke-test` | Der Test startet kurz einen lokalen PHP-Webserver. Er ist erfolgreich, wenn die Startseite HTTP 200 liefert und den Site-Namen `Nexus-Drupal-Demo` enthält. |
+| `php -S 127.0.0.1:8888 -t web web/.ht.router.php` | Die installierte Demo ist unter `http://127.0.0.1:8888/` im Browser erreichbar, solange der Server läuft. |
 
-## Automatisierter Integrationstest
+## Integrationstest in GitHub Actions
 
-Der GitHub-Actions-Workflow startet für Pushes und Pull Requests eine frische Nexus-Instanz (3.96.3) mit der oben beschriebenen Routing-Regel. Composer erstellt ein frisches `drupal/recommended-project` (Drupal 11) über Nexus. Mit der eingecheckten Demo-Konfiguration installiert er deren Abhängigkeiten inklusive `drupal/nbsp` und die beiden zuvor in `composer-hosted` hochgeladenen ZIP-Pakete. Der Test prüft die installierten Archivquellen, die JavaScript-Dateien beider Bibliotheken und die Versionspfade für Core und Scaffold. Danach installiert er das Drupal-Standardprofil mit SQLite und ruft die Startseite per HTTP ab. Ein fehlgeschlagener Download lässt den Job fehlschlagen. [Workflow](.github/workflows/composer-nexus.yml)
+Bei Pushes und Pull Requests startet der Workflow eine frische Nexus-Instanz der Version 3.96.3. Er kombiniert die Compose-Basisdatei mit der Konfiguration für die zwei Repository-URLs. Composer lädt die Drupal-Projektvorlage über Nexus und installiert die Pakete mit der eingecheckten Demo-Konfiguration. Der Test prüft die Archivquellen, die Versionspfade von Core und Scaffold sowie die Prüfsummen und installierten JavaScript-Dateien der beiden Hosted-Pakete. Abschließend installiert er Drupal mit SQLite und führt denselben Smoke-Test aus wie die lokale Demo. [Workflow](.github/workflows/composer-nexus.yml) · [Compose-Basisdatei](docker-compose.yml) · [Demo-Konfiguration für Compose](docker/compose.readme.yml)
 
-Der Test benötigt die Zustimmung zur [Nexus Community Edition EULA](https://links.sonatype.com/products/nxrm/ce-eula). Setze bei Zustimmung unter **Settings → Secrets and variables → Actions → Variables** die Repository-Variable `NEXUS_ACCEPT_EULA` auf `true`. Lokal kannst du denselben Test mit Docker Compose ab 2.24.4 starten:
+Die Testinstanz setzt die Zustimmung zur Nexus Community Edition EULA voraus. In GitHub Actions liest der Workflow dazu die Repository-Variable `NEXUS_ACCEPT_EULA` unter **Settings → Secrets and variables → Actions → Variables**. Nach Zustimmung hat sie den Wert `true`. Das lokale Gegenstück verwendet Docker Compose ab 2.24.4. Der letzte Befehl entfernt die Testinstanz einschließlich ihres Datenvolumens. [Nexus Community Edition EULA](https://links.sonatype.com/products/nxrm/ce-eula)
 
 ```bash
 export NEXUS_ACCEPT_EULA=true
@@ -83,5 +83,3 @@ export COMPOSE_PROJECT_NAME=nexus-readme-test
 docker compose run --rm --build composer-test
 docker compose down -v
 ```
-
-Falls eure CI zwingend eine einzige Repository-URL benötigt, beschreibt die Admin-Anleitung auch diesen Aufbau. [Anleitung für eine gemeinsame URL](NEXUS-ADMIN-DE.md)
