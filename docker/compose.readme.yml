@@ -5,7 +5,10 @@ services:
     environment:
       NEXUS_LAYOUT: readme
   composer-test:
+    volumes:
+      - ./composer-nexus-demo/composer.json:/demo/composer.json:ro
     environment:
+      DEMO_MANIFEST: /demo/composer.json
       NEXUS_GROUP_URL: http://nexus:8081/repository/composer-php/
       NEXUS_DRUPAL_URL: http://nexus:8081/repository/composer-drupal/
     entrypoint: ["/usr/local/bin/test-drupal"]

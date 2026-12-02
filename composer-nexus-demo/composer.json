@@ -1,22 +1,86 @@
 {
   "name": "example/nexus-composer-demo",
-  "description": "Testprojekt für Packagist- und Drupal-Pakete über dieselbe Nexus-Gruppe",
+  "description": "Vollständige Drupal-11-Demo über die Nexus-Gruppe composer-php und den Drupal-Proxy",
   "type": "project",
   "repositories": [
     {
       "type": "composer",
-      "url": "http://127.0.0.1:18096/repository/composer-test-expanded/"
+      "url": "https://nexus.example.org/repository/composer-php/"
+    },
+    {
+      "type": "composer",
+      "url": "https://nexus.example.org/repository/composer-drupal/"
     },
     {
       "packagist.org": false
     }
   ],
   "config": {
-    "secure-http": false,
-    "allow-plugins": false
+    "allow-plugins": {
+      "composer/installers": true,
+      "drupal/core-composer-scaffold": true,
+      "drupal/core-recipe-unpack": true,
+      "drupal/core-project-message": true,
+      "symfony/runtime": true
+    },
+    "sort-packages": true
   },
   "require": {
-    "psr/log": "^3.0",
-    "drupal/nbsp": "^3.1"
+    "composer/installers": "^2.3",
+    "drupal/core-composer-scaffold": "^11.4",
+    "drupal/core-recipe-unpack": "^11.4",
+    "drupal/core-project-message": "^11.4",
+    "drupal/core-recommended": "^11.4",
+    "drupal/nbsp": "^3.1",
+    "ext-pdo_sqlite": "*"
+  },
+  "extra": {
+    "drupal-scaffold": {
+      "locations": {
+        "web-root": "web/"
+      }
+    },
+    "installer-paths": {
+      "web/core": [
+        "type:drupal-core"
+      ],
+      "web/libraries/{$name}": [
+        "type:drupal-library"
+      ],
+      "web/modules/contrib/{$name}": [
+        "type:drupal-module"
+      ],
+      "web/profiles/contrib/{$name}": [
+        "type:drupal-profile"
+      ],
+      "web/themes/contrib/{$name}": [
+        "type:drupal-theme"
+      ],
+      "drush/Commands/contrib/{$name}": [
+        "type:drupal-drush"
+      ],
+      "web/modules/custom/{$name}": [
+        "type:drupal-custom-module"
+      ],
+      "web/profiles/custom/{$name}": [
+        "type:drupal-custom-profile"
+      ],
+      "web/themes/custom/{$name}": [
+        "type:drupal-custom-theme"
+      ],
+      "recipes/{$name}": [
+        "type:drupal-recipe"
+      ]
+    }
+  },
+  "conflict": {
+    "drupal/drupal": "*"
+  },
+  "scripts": {
+    "demo-install": [
+      "@composer install --prefer-dist",
+      "@demo-site-install"
+    ],
+    "demo-site-install": "@php web/core/scripts/drupal install standard --no-interaction --site-name=Nexus-Drupal-Demo"
   }
 }

@@ -30,9 +30,9 @@ Für Dev-Branches aus Drupal.org und die Prüfung von Sicherheitsmeldungen eigen
 
 ## Demo-Projekt mit zwei require-Aufrufen
 
-Im Demo-Projekt lief zuerst `composer require psr/log`, danach `composer require drupal/nbsp`. Beide Befehle liefen interaktiv mit Composer 2.10.2 gegen `http://127.0.0.1:18096/repository/composer-test-expanded/`. Installiert wurden `psr/log:3.0.2`, `drupal/nbsp:3.1.3` und ihre Abhängigkeiten einschließlich `drupal/core:11.4.14`. Alle 66 Archiv-URLs im Lockfile zeigen auf dieselbe Gruppe. Das Demo-Projekt nutzt für die lokale HTTP-Adresse `secure-http: false` und deaktiviert Composer-Plugins. [Demo-Konfiguration](composer-nexus-demo/composer.json) · [Demo-Lockfile](composer-nexus-demo/composer.lock)
+Im Demo-Projekt lief zuerst `composer require psr/log`, danach `composer require drupal/nbsp`. Beide Befehle liefen interaktiv mit Composer 2.10.2 gegen `http://127.0.0.1:18096/repository/composer-test-expanded/`. Installiert wurden `psr/log:3.0.2`, `drupal/nbsp:3.1.3` und ihre Abhängigkeiten einschließlich `drupal/core:11.4.14`. Im damaligen Test zeigten alle 66 Archiv-URLs auf dieselbe Gruppe.
 
-Zum erneuten Installieren bei laufender Testinstanz im Verzeichnis `composer-nexus-demo` `composer install` ausführen. Für eine andere Nexus-Instanz die Gruppen-URL anpassen und das Lockfile über diese Gruppe aktualisieren. Unter HTTPS kann `secure-http: false` aus der Demo-Konfiguration entfernt werden.
+Die aktuelle Demo übernimmt die beiden HTTPS-Quellen aus der Projekt-README. Ihr Lockfile verweist für `drupal/nbsp` auf `composer-drupal` und für die übrigen Archive auf `composer-php`. Die Anleitung erklärt, wie du die Demo mit eurem Nexus-Host verwendest. [Demo-Konfiguration](composer-nexus-demo/composer.json) · [Anleitung](README.md#im-projekt-verwenden)
 
 ## Warum der Drupal-Proxy anders reagiert
 

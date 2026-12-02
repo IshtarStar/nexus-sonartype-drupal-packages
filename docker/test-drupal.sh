@@ -4,6 +4,7 @@ set -eu
 : "${NEXUS_GROUP_URL:?URL der Gruppe composer-php fehlt}"
 : "${NEXUS_DRUPAL_URL:?URL des Drupal-Proxys fehlt}"
 export NEXUS_GROUP_URL="${NEXUS_GROUP_URL%/}/" NEXUS_DRUPAL_URL="${NEXUS_DRUPAL_URL%/}/"
+demo_manifest=${DEMO_MANIFEST:-"$(cd "$(dirname "$0")/../composer-nexus-demo" && pwd)/composer.json"}
 workdir=$(mktemp -d)
 cleanup() {
     if [ -n "${web_pid:-}" ]; then kill "$web_pid" 2>/dev/null || true; fi
@@ -37,13 +38,13 @@ PHP
 composer --no-cache --no-interaction create-project --prefer-dist --no-install \
     --repository="$NEXUS_GROUP_URL" drupal/recommended-project site '^11'
 cd site
-# Die Vorlage bringt eine direkte Drupal.org-Quelle und ggf. ein Upstream-Lockfile mit.
+# Die Demo liefert Projektlayout, Abhängigkeiten und Installationsskript.
+cp "$demo_manifest" composer.json
 php <<'PHP'
 <?php
 $project = json_decode(file_get_contents('composer.json'), false, 512, JSON_THROW_ON_ERROR);
 $config = json_decode(file_get_contents(getenv('COMPOSER_HOME') . '/config.json'), false, 512, JSON_THROW_ON_ERROR);
 $project->repositories = $config->repositories;
-$project->require->{'drupal/nbsp'} = '^3';
 $project->require->{'example-lab/fixture-1'} = '1.0.0';
 file_put_contents('composer.json', json_encode($project, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
 PHP
@@ -80,11 +81,11 @@ foreach ($lock['packages'] as $package) {
 PHP
 
 test -f web/index.php
-php web/core/scripts/drupal install standard --no-interaction --quiet --site-name=Nexus-Drupal-Test
+composer --no-interaction demo-site-install -- --quiet
 php -S 127.0.0.1:18765 -t web > "$workdir/php-server.log" 2>&1 &
 web_pid=$!
 status=$(curl --fail --silent --show-error --retry 8 --retry-connrefused --max-time 20 \
     http://127.0.0.1:18765/ -o "$workdir/home.html" --write-out "%{http_code}")
 [ "$status" = 200 ]
-grep -q 'Nexus-Drupal-Test' "$workdir/home.html"
+grep -q 'Nexus-Drupal-Demo' "$workdir/home.html"
 echo "Drupal mit SQLite installiert. Die Startseite enthält den konfigurierten Site-Namen."

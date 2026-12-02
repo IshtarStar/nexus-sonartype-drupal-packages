@@ -4,14 +4,19 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "57f59151869fbbb717161696375102bb",
+    "content-hash": "434df90849e5bbb38ae575fab9065d29",
     "packages": [
         {
             "name": "asm89/stack-cors",
             "version": "v2.4.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/asm89/stack-cors.git",
+                "reference": "33dcc9955bd5c683e1246f0162f48df73fe799f6"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/asm89/stack-cors/v2.4.0/asm89-stack-cors-v2.4.0",
+                "url": "https://nexus.example.org/repository/composer-php/asm89/stack-cors/v2.4.0/asm89-stack-cors-v2.4.0",
                 "reference": "33dcc9955bd5c683e1246f0162f48df73fe799f6",
                 "shasum": ""
             },
@@ -35,6 +40,7 @@
                     "Asm89\\Stack\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -57,12 +63,163 @@
             "time": "2026-01-28T13:08:04+00:00"
         },
         {
-            "name": "composer/semver",
-            "version": "3.6.0",
+            "name": "composer/installers",
+            "version": "v2.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/composer/installers.git",
+                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/composer/semver/3.6.0/composer-semver-3.6.0",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf",
+                "url": "https://nexus.example.org/repository/composer-php/composer/installers/v2.3.0/composer-installers-v2.3.0",
+                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e",
+                "shasum": ""
+            },
+            "require": {
+                "composer-plugin-api": "^1.0 || ^2.0",
+                "php": "^7.2 || ^8.0"
+            },
+            "require-dev": {
+                "composer/composer": "^1.10.27 || ^2.7",
+                "composer/semver": "^1.7.2 || ^3.4.0",
+                "phpstan/phpstan": "^1.11",
+                "phpstan/phpstan-phpunit": "^1",
+                "symfony/phpunit-bridge": "^7.1.1",
+                "symfony/process": "^5 || ^6 || ^7"
+            },
+            "type": "composer-plugin",
+            "extra": {
+                "class": "Composer\\Installers\\Plugin",
+                "branch-alias": {
+                    "dev-main": "2.x-dev"
+                },
+                "plugin-modifies-install-path": true
+            },
+            "autoload": {
+                "psr-4": {
+                    "Composer\\Installers\\": "src/Composer/Installers"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kyle Robinson Young",
+                    "email": "kyle@dontkry.com",
+                    "homepage": "https://github.com/shama"
+                }
+            ],
+            "description": "A multi-framework Composer library installer",
+            "homepage": "https://composer.github.io/installers/",
+            "keywords": [
+                "Dolibarr",
+                "Eliasis",
+                "Hurad",
+                "ImageCMS",
+                "Kanboard",
+                "Lan Management System",
+                "MODX Evo",
+                "MantisBT",
+                "Mautic",
+                "Maya",
+                "OXID",
+                "Plentymarkets",
+                "Porto",
+                "RadPHP",
+                "SMF",
+                "Starbug",
+                "Thelia",
+                "Whmcs",
+                "WolfCMS",
+                "agl",
+                "annotatecms",
+                "attogram",
+                "bitrix",
+                "cakephp",
+                "chef",
+                "cockpit",
+                "codeigniter",
+                "concrete5",
+                "concreteCMS",
+                "croogo",
+                "dokuwiki",
+                "drupal",
+                "eZ Platform",
+                "elgg",
+                "expressionengine",
+                "fuelphp",
+                "grav",
+                "installer",
+                "itop",
+                "known",
+                "kohana",
+                "laravel",
+                "lavalite",
+                "lithium",
+                "magento",
+                "majima",
+                "mako",
+                "matomo",
+                "mediawiki",
+                "miaoxing",
+                "modulework",
+                "modx",
+                "moodle",
+                "osclass",
+                "pantheon",
+                "phpbb",
+                "piwik",
+                "ppi",
+                "processwire",
+                "puppet",
+                "pxcms",
+                "reindex",
+                "roundcube",
+                "shopware",
+                "silverstripe",
+                "sydes",
+                "sylius",
+                "tastyigniter",
+                "wordpress",
+                "yawik",
+                "zend",
+                "zikula"
+            ],
+            "support": {
+                "issues": "https://github.com/composer/installers/issues",
+                "source": "https://github.com/composer/installers/tree/v2.3.0"
+            },
+            "funding": [
+                {
+                    "url": "https://packagist.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/composer",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/composer/composer",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2024-06-24T20:46:46+00:00"
+        },
+        {
+            "name": "composer/semver",
+            "version": "3.4.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/composer/semver.git",
+                "reference": "198166618906cb2de69b95d7d47e5fa8aa1b2b95"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://nexus.example.org/repository/composer-php/composer/semver/3.4.4/composer-semver-3.4.4",
+                "reference": "198166618906cb2de69b95d7d47e5fa8aa1b2b95",
                 "shasum": ""
             },
             "require": {
@@ -83,6 +240,7 @@
                     "Composer\\Semver\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -103,7 +261,7 @@
                     "homepage": "http://robbast.nl"
                 }
             ],
-            "description": "Version comparison library that offers utilities, version constraint parsing and validation.",
+            "description": "Semver library that offers utilities, version constraint parsing and validation.",
             "keywords": [
                 "semantic",
                 "semver",
@@ -113,7 +271,7 @@
             "support": {
                 "irc": "ircs://irc.libera.chat:6697/composer",
                 "issues": "https://github.com/composer/semver/issues",
-                "source": "https://github.com/composer/semver/tree/3.6.0"
+                "source": "https://github.com/composer/semver/tree/3.4.4"
             },
             "funding": [
                 {
@@ -125,14 +283,19 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-29T09:13:34+00:00"
+            "time": "2025-08-20T19:15:30+00:00"
         },
         {
             "name": "doctrine/lexer",
             "version": "3.0.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/doctrine/lexer.git",
+                "reference": "71d305eaa6480d3d3460c7d053d1da7749fa9cca"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/doctrine/lexer/3.0.3/doctrine-lexer-3.0.3",
+                "url": "https://nexus.example.org/repository/composer-php/doctrine/lexer/3.0.3/doctrine-lexer-3.0.3",
                 "reference": "71d305eaa6480d3d3460c7d053d1da7749fa9cca",
                 "shasum": ""
             },
@@ -150,6 +313,7 @@
                     "Doctrine\\Common\\Lexer\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -199,9 +363,14 @@
         {
             "name": "drupal/core",
             "version": "11.4.14",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/drupal/core.git",
+                "reference": "898cfdbbe6cc58c108d9f90fd3c0e8c3cb70dcf5"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/drupal/core/11.4.14/drupal-core-11.4.14",
+                "url": "https://nexus.example.org/repository/composer-php/drupal/core/11.4.14/drupal-core-11.4.14",
                 "reference": "898cfdbbe6cc58c108d9f90fd3c0e8c3cb70dcf5",
                 "shasum": ""
             },
@@ -369,6 +538,7 @@
                     "lib/Drupal/Component/Datetime/Time.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "GPL-2.0-or-later"
             ],
@@ -387,9 +557,14 @@
         {
             "name": "drupal/core-composer-scaffold",
             "version": "11.4.14",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/drupal/core-composer-scaffold.git",
+                "reference": "678f9ecb912958ebb046d6f9122b84a0cc6401ff"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/drupal/core-composer-scaffold/11.4.14/drupal-core-composer-scaffold-11.4.14",
+                "url": "https://nexus.example.org/repository/composer-php/drupal/core-composer-scaffold/11.4.14/drupal-core-composer-scaffold-11.4.14",
                 "reference": "678f9ecb912958ebb046d6f9122b84a0cc6401ff",
                 "shasum": ""
             },
@@ -415,6 +590,7 @@
                     "Drupal\\Composer\\Plugin\\Scaffold\\": ""
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "GPL-2.0-or-later"
             ],
@@ -429,11 +605,187 @@
             "time": "2026-07-09T23:23:24+00:00"
         },
         {
-            "name": "drupal/nbsp",
-            "version": "3.1.3",
+            "name": "drupal/core-project-message",
+            "version": "11.4.14",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/drupal/core-project-message.git",
+                "reference": "f921f1c88502d559f77a9c86c87ce9bfd8082d07"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/drupal/nbsp/3.1.3/drupal-nbsp-3.1.3",
+                "url": "https://nexus.example.org/repository/composer-php/drupal/core-project-message/11.4.14/drupal-core-project-message-11.4.14",
+                "reference": "f921f1c88502d559f77a9c86c87ce9bfd8082d07",
+                "shasum": ""
+            },
+            "require": {
+                "composer-plugin-api": "^2",
+                "php": ">=7.3.0"
+            },
+            "type": "composer-plugin",
+            "extra": {
+                "class": "Drupal\\Composer\\Plugin\\ProjectMessage\\MessagePlugin",
+                "branch-alias": {
+                    "dev-main": "11.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Drupal\\Composer\\Plugin\\ProjectMessage\\": "."
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Adds a message after Composer installation.",
+            "homepage": "https://www.drupal.org/project/drupal",
+            "keywords": [
+                "drupal"
+            ],
+            "support": {
+                "source": "https://github.com/drupal/core-project-message/tree/11.5.0-beta1"
+            },
+            "time": "2026-01-07T19:00:53+00:00"
+        },
+        {
+            "name": "drupal/core-recipe-unpack",
+            "version": "11.4.14",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/drupal/core-recipe-unpack.git",
+                "reference": "6328365d870f9545ec8f953a9c16f6a628fc5e46"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://nexus.example.org/repository/composer-php/drupal/core-recipe-unpack/11.4.14/drupal-core-recipe-unpack-11.4.14",
+                "reference": "6328365d870f9545ec8f953a9c16f6a628fc5e46",
+                "shasum": ""
+            },
+            "require": {
+                "composer-plugin-api": "^2",
+                "php": ">=8.3"
+            },
+            "require-dev": {
+                "composer/composer": "^2.7"
+            },
+            "type": "composer-plugin",
+            "extra": {
+                "class": "Drupal\\Composer\\Plugin\\RecipeUnpack\\Plugin",
+                "branch-alias": {
+                    "dev-main": "11.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Drupal\\Composer\\Plugin\\RecipeUnpack\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "A Composer project unpacker for Drupal recipes.",
+            "homepage": "https://www.drupal.org/project/drupal",
+            "keywords": [
+                "drupal"
+            ],
+            "support": {
+                "source": "https://github.com/drupal/core-recipe-unpack/tree/11.5.0-beta1"
+            },
+            "time": "2026-01-07T19:00:53+00:00"
+        },
+        {
+            "name": "drupal/core-recommended",
+            "version": "11.4.14",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/drupal/core-recommended.git",
+                "reference": "3d8ef41b4127947f17738c0345d747a5f4285289"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://nexus.example.org/repository/composer-php/drupal/core-recommended/11.4.14/drupal-core-recommended-11.4.14",
+                "reference": "3d8ef41b4127947f17738c0345d747a5f4285289",
+                "shasum": ""
+            },
+            "require": {
+                "asm89/stack-cors": "~v2.4.0",
+                "composer/semver": "~3.4.4",
+                "doctrine/lexer": "~3.0.1",
+                "drupal/core": "11.4.14",
+                "egulias/email-validator": "~4.0.4",
+                "justinrainbow/json-schema": "~6.8.2",
+                "marc-mabe/php-enum": "~v4.7.2",
+                "masterminds/html5": "~2.12.0",
+                "mck89/peast": "~v1.17.6",
+                "pear/archive_tar": "~1.6.0",
+                "pear/console_getopt": "~v1.4.3",
+                "pear/pear-core-minimal": "~v1.10.18",
+                "pear/pear_exception": "~v1.0.2",
+                "php-tuf/composer-stager": "~v2.1.0",
+                "psr/container": "~2.0.2",
+                "psr/event-dispatcher": "~1.0.0",
+                "psr/http-client": "~1.0.3",
+                "psr/http-factory": "~1.1.0",
+                "psr/log": "~3.0.2",
+                "ralouphie/getallheaders": "~3.0.3",
+                "revolt/event-loop": "~v1.0.9",
+                "symfony/console": "~v7.4.13",
+                "symfony/dependency-injection": "~v7.4.13",
+                "symfony/deprecation-contracts": "~v3.7.1",
+                "symfony/error-handler": "~v7.4.8",
+                "symfony/event-dispatcher": "~v7.4.9",
+                "symfony/event-dispatcher-contracts": "~v3.7.0",
+                "symfony/filesystem": "~v7.4.23",
+                "symfony/finder": "~v7.4.8",
+                "symfony/http-foundation": "~v7.4.23",
+                "symfony/http-kernel": "~v7.4.23",
+                "symfony/mailer": "~v7.4.12",
+                "symfony/mime": "~v7.4.22",
+                "symfony/process": "~v7.4.13",
+                "symfony/psr-http-message-bridge": "~v7.4.8",
+                "symfony/routing": "~v7.4.23",
+                "symfony/runtime": "~v7.4.13",
+                "symfony/serializer": "~v7.4.23",
+                "symfony/service-contracts": "~v3.7.0",
+                "symfony/string": "~v7.4.13",
+                "symfony/translation-contracts": "~v3.7.0",
+                "symfony/validator": "~v7.4.23",
+                "symfony/var-dumper": "~v7.4.8",
+                "symfony/var-exporter": "~v7.4.9",
+                "symfony/yaml": "~v7.4.23"
+            },
+            "conflict": {
+                "webflo/drupal-core-strict": "*"
+            },
+            "type": "metapackage",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "11.x-dev"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Core and its dependencies with known-compatible minor versions. Require this project INSTEAD OF drupal/core.",
+            "support": {
+                "source": "https://github.com/drupal/core-recommended/tree/11.4.14"
+            },
+            "time": "2026-11-25T16:43:05+00:00"
+        },
+        {
+            "name": "drupal/nbsp",
+            "version": "3.1.3",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/nbsp.git",
+                "reference": "3.1.3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://nexus.example.org/repository/composer-drupal/drupal/nbsp/3.1.3/drupal-nbsp-3.1.3",
                 "reference": "3.1.3",
                 "shasum": "18753c9a56daf92784db328dd5c1cb1a2434618c"
             },
@@ -454,6 +806,7 @@
                     }
                 }
             },
+            "notification-url": "https://packages.drupal.org/8/downloads",
             "license": [
                 "GPL-2.0-or-later"
             ],
@@ -481,9 +834,14 @@
         {
             "name": "egulias/email-validator",
             "version": "4.0.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/egulias/EmailValidator.git",
+                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/egulias/email-validator/4.0.5/egulias-email-validator-4.0.5",
+                "url": "https://nexus.example.org/repository/composer-php/egulias/email-validator/4.0.5/egulias-email-validator-4.0.5",
                 "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102",
                 "shasum": ""
             },
@@ -510,6 +868,7 @@
                     "Egulias\\EmailValidator\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -541,11 +900,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.17.0",
+            "version": "7.17.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/guzzle/guzzle.git",
+                "reference": "fb9a458ae0be20eb36c5d16fefdf3ee4e303f080"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/guzzlehttp/guzzle/7.17.0/guzzlehttp-guzzle-7.17.0",
-                "reference": "f61ba5ea0a55032a55ddbb72cab7d307c1043654",
+                "url": "https://nexus.example.org/repository/composer-php/guzzlehttp/guzzle/7.17.2/guzzlehttp-guzzle-7.17.2",
+                "reference": "fb9a458ae0be20eb36c5d16fefdf3ee4e303f080",
                 "shasum": ""
             },
             "require": {
@@ -589,6 +953,7 @@
                     "GuzzleHttp\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -643,7 +1008,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.17.0"
+                "source": "https://github.com/guzzle/guzzle/tree/7.17.2"
             },
             "funding": [
                 {
@@ -659,14 +1024,19 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-22T16:49:11+00:00"
+            "time": "2026-12-01T23:28:22+00:00"
         },
         {
             "name": "guzzlehttp/promises",
             "version": "2.6.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/guzzle/promises.git",
+                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/guzzlehttp/promises/2.6.2/guzzlehttp-promises-2.6.2",
+                "url": "https://nexus.example.org/repository/composer-php/guzzlehttp/promises/2.6.2/guzzlehttp-promises-2.6.2",
                 "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
                 "shasum": ""
             },
@@ -690,6 +1060,7 @@
                     "GuzzleHttp\\Promise\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -742,9 +1113,14 @@
         {
             "name": "guzzlehttp/psr7",
             "version": "2.13.6",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/guzzle/psr7.git",
+                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/guzzlehttp/psr7/2.13.6/guzzlehttp-psr7-2.13.6",
+                "url": "https://nexus.example.org/repository/composer-php/guzzlehttp/psr7/2.13.6/guzzlehttp-psr7-2.13.6",
                 "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
                 "shasum": ""
             },
@@ -781,6 +1157,7 @@
                     "GuzzleHttp\\Psr7\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -854,15 +1231,19 @@
         },
         {
             "name": "justinrainbow/json-schema",
-            "version": "6.15.1",
+            "version": "6.8.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/jsonrainbow/json-schema.git",
+                "reference": "2c89ebb95ca9cedc9347f780333f7b25792dcb76"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/justinrainbow/json-schema/6.15.1/justinrainbow-json-schema-6.15.1",
-                "reference": "24021a898c17193ed7c2111b5fbf1c6486ae85ff",
+                "url": "https://nexus.example.org/repository/composer-php/justinrainbow/json-schema/6.8.2/justinrainbow-json-schema-6.8.2",
+                "reference": "2c89ebb95ca9cedc9347f780333f7b25792dcb76",
                 "shasum": ""
             },
             "require": {
-                "ext-filter": "*",
                 "ext-json": "*",
                 "marc-mabe/php-enum": "^4.4",
                 "php": "^7.2 || ^8.0"
@@ -889,14 +1270,26 @@
                     "JsonSchema\\": "src/JsonSchema/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
             "authors": [
                 {
-                    "name": "Danny van der Sluijs",
-                    "email": "danny.vandersluijs@icloud.com",
-                    "role": "Maintainer"
+                    "name": "Bruno Prieto Reis",
+                    "email": "bruno.p.reis@gmail.com"
+                },
+                {
+                    "name": "Justin Rainbow",
+                    "email": "justin.rainbow@gmail.com"
+                },
+                {
+                    "name": "Igor Wiedler",
+                    "email": "igor@wiedler.ch"
+                },
+                {
+                    "name": "Robert Schönthal",
+                    "email": "seroscho@googlemail.com"
                 }
             ],
             "description": "A library to validate a json schema.",
@@ -907,22 +1300,21 @@
             ],
             "support": {
                 "issues": "https://github.com/jsonrainbow/json-schema/issues",
-                "source": "https://github.com/jsonrainbow/json-schema/tree/6.15.1"
+                "source": "https://github.com/jsonrainbow/json-schema/tree/6.8.2"
             },
-            "funding": [
-                {
-                    "url": "https://github.com/DannyvdSluijs",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-11-24T20:35:12+00:00"
+            "time": "2026-05-05T05:39:01+00:00"
         },
         {
             "name": "marc-mabe/php-enum",
             "version": "v4.7.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/marc-mabe/php-enum.git",
+                "reference": "bb426fcdd65c60fb3638ef741e8782508fda7eef"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/marc-mabe/php-enum/v4.7.2/marc-mabe-php-enum-v4.7.2",
+                "url": "https://nexus.example.org/repository/composer-php/marc-mabe/php-enum/v4.7.2/marc-mabe-php-enum-v4.7.2",
                 "reference": "bb426fcdd65c60fb3638ef741e8782508fda7eef",
                 "shasum": ""
             },
@@ -951,6 +1343,7 @@
                     "stubs/Stringable.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -987,9 +1380,14 @@
         {
             "name": "masterminds/html5",
             "version": "2.12.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Masterminds/html5-php.git",
+                "reference": "15e16663bd6f512352209d0e3a789c0a691c0d9b"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/masterminds/html5/2.12.0/masterminds-html5-2.12.0",
+                "url": "https://nexus.example.org/repository/composer-php/masterminds/html5/2.12.0/masterminds-html5-2.12.0",
                 "reference": "15e16663bd6f512352209d0e3a789c0a691c0d9b",
                 "shasum": ""
             },
@@ -1012,6 +1410,7 @@
                     "Masterminds\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1048,11 +1447,16 @@
         },
         {
             "name": "mck89/peast",
-            "version": "v1.18.3",
+            "version": "v1.17.7",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/mck89/peast.git",
+                "reference": "89ee39f81e82cb7ed36cc5abaf2edd43cef71770"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/mck89/peast/v1.18.3/mck89-peast-v1.18.3",
-                "reference": "53b82702c25d709b4d51d10709412e090f6eb878",
+                "url": "https://nexus.example.org/repository/composer-php/mck89/peast/v1.17.7/mck89-peast-v1.17.7",
+                "reference": "89ee39f81e82cb7ed36cc5abaf2edd43cef71770",
                 "shasum": ""
             },
             "require": {
@@ -1060,13 +1464,12 @@
                 "php": ">=5.4.0"
             },
             "require-dev": {
-                "phpunit/phpunit": "^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0 || ^9.0",
-                "squizlabs/php_codesniffer": "^3.0"
+                "phpunit/phpunit": "^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0 || ^9.0"
             },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "1.18.3-dev"
+                    "dev-master": "1.17.7-dev"
                 }
             },
             "autoload": {
@@ -1074,6 +1477,7 @@
                     "Peast\\": "lib/Peast/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -1086,16 +1490,21 @@
             "description": "Peast is PHP library that generates AST for JavaScript code",
             "support": {
                 "issues": "https://github.com/mck89/peast/issues",
-                "source": "https://github.com/mck89/peast/tree/v1.18.3"
+                "source": "https://github.com/mck89/peast/tree/v1.17.7"
             },
-            "time": "2026-11-25T12:29:06+00:00"
+            "time": "2026-07-21T11:56:06+00:00"
         },
         {
             "name": "pear/archive_tar",
             "version": "1.6.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/pear/Archive_Tar.git",
+                "reference": "a0d2c458a2ff6ee8943ac4271b7f57d613529ae0"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/pear/archive_tar/1.6.1/pear-archive_tar-1.6.1",
+                "url": "https://nexus.example.org/repository/composer-php/pear/archive_tar/1.6.1/pear-archive_tar-1.6.1",
                 "reference": "a0d2c458a2ff6ee8943ac4271b7f57d613529ae0",
                 "shasum": ""
             },
@@ -1122,6 +1531,7 @@
                     "Archive_Tar": ""
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "include-path": [
                 "./"
             ],
@@ -1157,9 +1567,14 @@
         {
             "name": "pear/console_getopt",
             "version": "v1.4.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/pear/Console_Getopt.git",
+                "reference": "a41f8d3e668987609178c7c4a9fe48fecac53fa0"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/pear/console_getopt/v1.4.3/pear-console_getopt-v1.4.3",
+                "url": "https://nexus.example.org/repository/composer-php/pear/console_getopt/v1.4.3/pear-console_getopt-v1.4.3",
                 "reference": "a41f8d3e668987609178c7c4a9fe48fecac53fa0",
                 "shasum": ""
             },
@@ -1169,6 +1584,7 @@
                     "Console": "./"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "include-path": [
                 "./"
             ],
@@ -1202,9 +1618,14 @@
         {
             "name": "pear/pear-core-minimal",
             "version": "v1.10.18",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/pear/pear-core-minimal.git",
+                "reference": "c7b55789d01de0ce090d289b73f1bbd6a2f113b1"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/pear/pear-core-minimal/v1.10.18/pear-pear-core-minimal-v1.10.18",
+                "url": "https://nexus.example.org/repository/composer-php/pear/pear-core-minimal/v1.10.18/pear-pear-core-minimal-v1.10.18",
                 "reference": "c7b55789d01de0ce090d289b73f1bbd6a2f113b1",
                 "shasum": ""
             },
@@ -1222,6 +1643,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "include-path": [
                 "src/"
             ],
@@ -1245,9 +1667,14 @@
         {
             "name": "pear/pear_exception",
             "version": "v1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/pear/PEAR_Exception.git",
+                "reference": "b14fbe2ddb0b9f94f5b24cf08783d599f776fff0"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/pear/pear_exception/v1.0.2/pear-pear_exception-v1.0.2",
+                "url": "https://nexus.example.org/repository/composer-php/pear/pear_exception/v1.0.2/pear-pear_exception-v1.0.2",
                 "reference": "b14fbe2ddb0b9f94f5b24cf08783d599f776fff0",
                 "shasum": ""
             },
@@ -1268,6 +1695,7 @@
                     "PEAR/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "include-path": [
                 "."
             ],
@@ -1298,9 +1726,14 @@
         {
             "name": "php-tuf/composer-stager",
             "version": "v2.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-tuf/composer-stager.git",
+                "reference": "64f3b033736483af81551b0f41ab1126510cfea0"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/php-tuf/composer-stager/v2.1.1/php-tuf-composer-stager-v2.1.1",
+                "url": "https://nexus.example.org/repository/composer-php/php-tuf/composer-stager/v2.1.1/php-tuf-composer-stager-v2.1.1",
                 "reference": "64f3b033736483af81551b0f41ab1126510cfea0",
                 "shasum": ""
             },
@@ -1345,6 +1778,7 @@
                     "PhpTuf\\ComposerStager\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1366,9 +1800,14 @@
         {
             "name": "psr/container",
             "version": "2.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/container.git",
+                "reference": "c71ecc56dfe541dbd90c5360474fbc405f8d5963"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/psr/container/2.0.2/psr-container-2.0.2",
+                "url": "https://nexus.example.org/repository/composer-php/psr/container/2.0.2/psr-container-2.0.2",
                 "reference": "c71ecc56dfe541dbd90c5360474fbc405f8d5963",
                 "shasum": ""
             },
@@ -1386,6 +1825,7 @@
                     "Psr\\Container\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1413,9 +1853,14 @@
         {
             "name": "psr/event-dispatcher",
             "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/event-dispatcher.git",
+                "reference": "dbefd12671e8a14ec7f180cab83036ed26714bb0"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/psr/event-dispatcher/1.0.0/psr-event-dispatcher-1.0.0",
+                "url": "https://nexus.example.org/repository/composer-php/psr/event-dispatcher/1.0.0/psr-event-dispatcher-1.0.0",
                 "reference": "dbefd12671e8a14ec7f180cab83036ed26714bb0",
                 "shasum": ""
             },
@@ -1433,6 +1878,7 @@
                     "Psr\\EventDispatcher\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1457,9 +1903,14 @@
         {
             "name": "psr/http-client",
             "version": "1.0.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/http-client.git",
+                "reference": "bb5906edc1c324c9a05aa0873d40117941e5fa90"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/psr/http-client/1.0.3/psr-http-client-1.0.3",
+                "url": "https://nexus.example.org/repository/composer-php/psr/http-client/1.0.3/psr-http-client-1.0.3",
                 "reference": "bb5906edc1c324c9a05aa0873d40117941e5fa90",
                 "shasum": ""
             },
@@ -1478,6 +1929,7 @@
                     "Psr\\Http\\Client\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1503,9 +1955,14 @@
         {
             "name": "psr/http-factory",
             "version": "1.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/http-factory.git",
+                "reference": "2b4765fddfe3b508ac62f829e852b1501d3f6e8a"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/psr/http-factory/1.1.0/psr-http-factory-1.1.0",
+                "url": "https://nexus.example.org/repository/composer-php/psr/http-factory/1.1.0/psr-http-factory-1.1.0",
                 "reference": "2b4765fddfe3b508ac62f829e852b1501d3f6e8a",
                 "shasum": ""
             },
@@ -1524,6 +1981,7 @@
                     "Psr\\Http\\Message\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1552,9 +2010,14 @@
         {
             "name": "psr/http-message",
             "version": "2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/http-message.git",
+                "reference": "402d35bcb92c70c026d1a6a9883f06b2ead23d71"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/psr/http-message/2.0/psr-http-message-2.0",
+                "url": "https://nexus.example.org/repository/composer-php/psr/http-message/2.0/psr-http-message-2.0",
                 "reference": "402d35bcb92c70c026d1a6a9883f06b2ead23d71",
                 "shasum": ""
             },
@@ -1572,6 +2035,7 @@
                     "Psr\\Http\\Message\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1599,9 +2063,14 @@
         {
             "name": "psr/log",
             "version": "3.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/log.git",
+                "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/psr/log/3.0.2/psr-log-3.0.2",
+                "url": "https://nexus.example.org/repository/composer-php/psr/log/3.0.2/psr-log-3.0.2",
                 "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3",
                 "shasum": ""
             },
@@ -1619,6 +2088,7 @@
                     "Psr\\Log\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1643,9 +2113,14 @@
         {
             "name": "ralouphie/getallheaders",
             "version": "3.0.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ralouphie/getallheaders.git",
+                "reference": "120b605dfeb996808c31b6477290a714d356e822"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/ralouphie/getallheaders/3.0.3/ralouphie-getallheaders-3.0.3",
+                "url": "https://nexus.example.org/repository/composer-php/ralouphie/getallheaders/3.0.3/ralouphie-getallheaders-3.0.3",
                 "reference": "120b605dfeb996808c31b6477290a714d356e822",
                 "shasum": ""
             },
@@ -1662,6 +2137,7 @@
                     "src/getallheaders.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1680,11 +2156,16 @@
         },
         {
             "name": "revolt/event-loop",
-            "version": "v1.1.0",
+            "version": "v1.0.9",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/revoltphp/event-loop.git",
+                "reference": "44061cf513e53c6200372fc935ac42271566295d"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/revolt/event-loop/v1.1.0/revolt-event-loop-v1.1.0",
-                "reference": "93999a4ffca70aaa3890c553001e9f8313a1895c",
+                "url": "https://nexus.example.org/repository/composer-php/revolt/event-loop/v1.0.9/revolt-event-loop-v1.0.9",
+                "reference": "44061cf513e53c6200372fc935ac42271566295d",
                 "shasum": ""
             },
             "require": {
@@ -1694,7 +2175,7 @@
                 "ext-json": "*",
                 "jetbrains/phpstorm-stubs": "^2019.3",
                 "phpunit/phpunit": "^9",
-                "psalm/phar": "6.20.*"
+                "psalm/phar": "6.16.*"
             },
             "type": "library",
             "extra": {
@@ -1707,6 +2188,7 @@
                     "Revolt\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1740,16 +2222,21 @@
             ],
             "support": {
                 "issues": "https://github.com/revoltphp/event-loop/issues",
-                "source": "https://github.com/revoltphp/event-loop/tree/v1.1.0"
+                "source": "https://github.com/revoltphp/event-loop/tree/v1.0.9"
             },
-            "time": "2026-11-14T19:05:53+00:00"
+            "time": "2026-05-16T17:55:38+00:00"
         },
         {
             "name": "sebastian/diff",
             "version": "7.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sebastianbergmann/diff.git",
+                "reference": "cd4cabe39f8a4e8ee6818ba99f10a05561ea4ad6"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/sebastian/diff/7.0.1/sebastian-diff-7.0.1",
+                "url": "https://nexus.example.org/repository/composer-php/sebastian/diff/7.0.1/sebastian-diff-7.0.1",
                 "reference": "cd4cabe39f8a4e8ee6818ba99f10a05561ea4ad6",
                 "shasum": ""
             },
@@ -1771,6 +2258,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -1820,9 +2308,14 @@
         {
             "name": "symfony/console",
             "version": "v7.4.24",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/console.git",
+                "reference": "542ec4ffb13541c31917ba720a2204f23c8e8d08"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/console/v7.4.24/symfony-console-v7.4.24",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/console/v7.4.24/symfony-console-v7.4.24",
                 "reference": "542ec4ffb13541c31917ba720a2204f23c8e8d08",
                 "shasum": ""
             },
@@ -1865,6 +2358,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1911,11 +2405,16 @@
         },
         {
             "name": "symfony/dependency-injection",
-            "version": "v7.4.24",
+            "version": "v7.4.25",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/dependency-injection.git",
+                "reference": "54c179c4f6c6571d5af6dd87b6cdb04a01d851eb"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/dependency-injection/v7.4.24/symfony-dependency-injection-v7.4.24",
-                "reference": "7c17eab5a24f825bfca21d2414def2636ce34d01",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/dependency-injection/v7.4.25/symfony-dependency-injection-v7.4.25",
+                "reference": "54c179c4f6c6571d5af6dd87b6cdb04a01d851eb",
                 "shasum": ""
             },
             "require": {
@@ -1949,6 +2448,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1965,7 +2465,7 @@
             "description": "Allows you to standardize and centralize the way objects are constructed in your application",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/dependency-injection/tree/v7.4.24"
+                "source": "https://github.com/symfony/dependency-injection/tree/v7.4.25"
             },
             "funding": [
                 {
@@ -1985,15 +2485,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T15:56:46+00:00"
+            "time": "2026-11-25T09:12:27+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
-            "version": "v3.8.1",
+            "version": "v3.7.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/deprecation-contracts.git",
+                "reference": "f3202fa1b5097b0af062dc978b32ecf63404e31d"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/deprecation-contracts/v3.8.1/symfony-deprecation-contracts-v3.8.1",
-                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/deprecation-contracts/v3.7.1/symfony-deprecation-contracts-v3.7.1",
+                "reference": "f3202fa1b5097b0af062dc978b32ecf63404e31d",
                 "shasum": ""
             },
             "require": {
@@ -2006,7 +2511,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.8-dev"
+                    "dev-main": "3.7-dev"
                 }
             },
             "autoload": {
@@ -2014,6 +2519,7 @@
                     "function.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2030,7 +2536,7 @@
             "description": "A generic function and convention to trigger deprecation notices",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.8.1"
+                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.7.1"
             },
             "funding": [
                 {
@@ -2050,31 +2556,37 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00"
+            "time": "2026-06-05T06:23:12+00:00"
         },
         {
             "name": "symfony/error-handler",
-            "version": "v8.1.10",
+            "version": "v7.4.22",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/error-handler.git",
+                "reference": "545852cfe9c4979c82389155b4d8d05f8864e4f1"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/error-handler/v8.1.10/symfony-error-handler-v8.1.10",
-                "reference": "84c6d73f990ae22dbd45625c056d7ff99ca6810d",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/error-handler/v7.4.22/symfony-error-handler-v7.4.22",
+                "reference": "545852cfe9c4979c82389155b4d8d05f8864e4f1",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.4.1",
+                "php": ">=8.2",
                 "psr/log": "^1|^2|^3",
                 "symfony/polyfill-php85": "^1.32",
-                "symfony/var-dumper": "^7.4|^8.0"
+                "symfony/var-dumper": "^6.4|^7.0|^8.0"
             },
             "conflict": {
-                "symfony/deprecation-contracts": "<2.5"
+                "symfony/deprecation-contracts": "<2.5",
+                "symfony/http-kernel": "<6.4"
             },
             "require-dev": {
-                "symfony/console": "^7.4|^8.0",
+                "symfony/console": "^6.4|^7.0|^8.0",
                 "symfony/deprecation-contracts": "^2.5|^3",
-                "symfony/http-kernel": "^7.4|^8.0",
-                "symfony/serializer": "^7.4|^8.0",
+                "symfony/http-kernel": "^6.4|^7.0|^8.0",
+                "symfony/serializer": "^6.4|^7.0|^8.0",
                 "symfony/webpack-encore-bundle": "^1.0|^2.0"
             },
             "bin": [
@@ -2089,6 +2601,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2105,7 +2618,7 @@
             "description": "Provides tools to manage errors and ease debugging PHP code",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/error-handler/tree/v8.1.10"
+                "source": "https://github.com/symfony/error-handler/tree/v7.4.22"
             },
             "funding": [
                 {
@@ -2125,14 +2638,19 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-25T14:40:25+00:00"
+            "time": "2026-10-25T14:40:16+00:00"
         },
         {
             "name": "symfony/event-dispatcher",
             "version": "v7.4.17",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/event-dispatcher.git",
+                "reference": "d269974ee93c61d03620ffee358355bfdb471d66"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/event-dispatcher/v7.4.17/symfony-event-dispatcher-v7.4.17",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/event-dispatcher/v7.4.17/symfony-event-dispatcher-v7.4.17",
                 "reference": "d269974ee93c61d03620ffee358355bfdb471d66",
                 "shasum": ""
             },
@@ -2168,6 +2686,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2208,11 +2727,16 @@
         },
         {
             "name": "symfony/event-dispatcher-contracts",
-            "version": "v3.8.1",
+            "version": "v3.7.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/event-dispatcher-contracts.git",
+                "reference": "c7de7a00ffb67842132da02ea92988a39ccd9f4e"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/event-dispatcher-contracts/v3.8.1/symfony-event-dispatcher-contracts-v3.8.1",
-                "reference": "658e29751424da3ef4758c60f769e59d1b2981eb",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/event-dispatcher-contracts/v3.7.1/symfony-event-dispatcher-contracts-v3.7.1",
+                "reference": "c7de7a00ffb67842132da02ea92988a39ccd9f4e",
                 "shasum": ""
             },
             "require": {
@@ -2226,7 +2750,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.8-dev"
+                    "dev-main": "3.7-dev"
                 }
             },
             "autoload": {
@@ -2234,6 +2758,7 @@
                     "Symfony\\Contracts\\EventDispatcher\\": ""
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2258,7 +2783,7 @@
                 "standards"
             ],
             "support": {
-                "source": "https://github.com/symfony/event-dispatcher-contracts/tree/v3.8.1"
+                "source": "https://github.com/symfony/event-dispatcher-contracts/tree/v3.7.1"
             },
             "funding": [
                 {
@@ -2278,15 +2803,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00"
+            "time": "2026-06-05T06:23:12+00:00"
         },
         {
             "name": "symfony/filesystem",
-            "version": "v7.4.24",
+            "version": "v7.4.25",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/filesystem.git",
+                "reference": "c6adf2262feb9e08ba64632d2703987c24555e0d"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/filesystem/v7.4.24/symfony-filesystem-v7.4.24",
-                "reference": "37a6b215cf82c881409e2ffaec61757964abd1f7",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/filesystem/v7.4.25/symfony-filesystem-v7.4.25",
+                "reference": "c6adf2262feb9e08ba64632d2703987c24555e0d",
                 "shasum": ""
             },
             "require": {
@@ -2306,6 +2836,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2322,7 +2853,7 @@
             "description": "Provides basic utilities for the filesystem",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/filesystem/tree/v7.4.24"
+                "source": "https://github.com/symfony/filesystem/tree/v7.4.25"
             },
             "funding": [
                 {
@@ -2342,15 +2873,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T15:20:15+00:00"
+            "time": "2026-11-27T10:49:08+00:00"
         },
         {
             "name": "symfony/finder",
-            "version": "v7.4.24",
+            "version": "v7.4.25",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/finder.git",
+                "reference": "9e170627d10f300da6854be9efbfe3040f17716e"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/finder/v7.4.24/symfony-finder-v7.4.24",
-                "reference": "d1a9510360de57f80a9f88e63364f6c547cab352",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/finder/v7.4.25/symfony-finder-v7.4.25",
+                "reference": "9e170627d10f300da6854be9efbfe3040f17716e",
                 "shasum": ""
             },
             "require": {
@@ -2368,6 +2904,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2384,7 +2921,7 @@
             "description": "Finds files and directories via an intuitive fluent interface",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/finder/tree/v7.4.24"
+                "source": "https://github.com/symfony/finder/tree/v7.4.25"
             },
             "funding": [
                 {
@@ -2404,15 +2941,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T15:02:12+00:00"
+            "time": "2026-11-27T13:38:24+00:00"
         },
         {
             "name": "symfony/http-foundation",
-            "version": "v7.4.24",
+            "version": "v7.4.25",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/http-foundation.git",
+                "reference": "1ebfef402856383ce114ff009d4fc961bf290743"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/http-foundation/v7.4.24/symfony-http-foundation-v7.4.24",
-                "reference": "3b6540d9640f5f717c0bac5192748925e81f4533",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/http-foundation/v7.4.25/symfony-http-foundation-v7.4.25",
+                "reference": "1ebfef402856383ce114ff009d4fc961bf290743",
                 "shasum": ""
             },
             "require": {
@@ -2444,6 +2986,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2460,7 +3003,7 @@
             "description": "Defines an object-oriented layer for the HTTP specification",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/http-foundation/tree/v7.4.24"
+                "source": "https://github.com/symfony/http-foundation/tree/v7.4.25"
             },
             "funding": [
                 {
@@ -2480,15 +3023,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T18:01:43+00:00"
+            "time": "2026-11-27T13:27:53+00:00"
         },
         {
             "name": "symfony/http-kernel",
-            "version": "v7.4.24",
+            "version": "v7.4.25",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/http-kernel.git",
+                "reference": "b510604a58547c9c28a599a16ad7ab0d8df64076"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/http-kernel/v7.4.24/symfony-http-kernel-v7.4.24",
-                "reference": "20d99a1a03c36fa1d16b47dd77dc148d2f9f8d82",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/http-kernel/v7.4.25/symfony-http-kernel-v7.4.25",
+                "reference": "b510604a58547c9c28a599a16ad7ab0d8df64076",
                 "shasum": ""
             },
             "require": {
@@ -2557,6 +3105,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2573,7 +3122,7 @@
             "description": "Provides a structured process for converting a Request into a Response",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/http-kernel/tree/v7.4.24"
+                "source": "https://github.com/symfony/http-kernel/tree/v7.4.25"
             },
             "funding": [
                 {
@@ -2593,14 +3142,19 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-25T09:22:14+00:00"
+            "time": "2026-11-27T14:40:20+00:00"
         },
         {
             "name": "symfony/mailer",
             "version": "v7.4.24",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/mailer.git",
+                "reference": "19470de2526c9d5cdb136c5574e504024f523882"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/mailer/v7.4.24/symfony-mailer-v7.4.24",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/mailer/v7.4.24/symfony-mailer-v7.4.24",
                 "reference": "19470de2526c9d5cdb136c5574e504024f523882",
                 "shasum": ""
             },
@@ -2635,6 +3189,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2676,9 +3231,14 @@
         {
             "name": "symfony/mime",
             "version": "v7.4.24",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/mime.git",
+                "reference": "de952f839520f9945b337eeab67e49c68b24ea6b"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/mime/v7.4.24/symfony-mime-v7.4.24",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/mime/v7.4.24/symfony-mime-v7.4.24",
                 "reference": "de952f839520f9945b337eeab67e49c68b24ea6b",
                 "shasum": ""
             },
@@ -2714,6 +3274,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2759,9 +3320,14 @@
         {
             "name": "symfony/polyfill-ctype",
             "version": "v1.37.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-ctype.git",
+                "reference": "141046a8f9477948ff284fa65be2095baafb94f2"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/polyfill-ctype/v1.37.0/symfony-polyfill-ctype-v1.37.0",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/polyfill-ctype/v1.37.0/symfony-polyfill-ctype-v1.37.0",
                 "reference": "141046a8f9477948ff284fa65be2095baafb94f2",
                 "shasum": ""
             },
@@ -2789,6 +3355,7 @@
                     "Symfony\\Polyfill\\Ctype\\": ""
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2834,92 +3401,16 @@
             "time": "2026-04-10T16:19:22+00:00"
         },
         {
-            "name": "symfony/polyfill-deepclone",
-            "version": "v1.43.2",
-            "dist": {
-                "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/polyfill-deepclone/v1.43.2/symfony-polyfill-deepclone-v1.43.2",
-                "reference": "82274308b59f6e96f53a3fb37fc40877d843e5a5",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.1"
-            },
-            "provide": {
-                "ext-deepclone": "*"
-            },
-            "suggest": {
-                "ext-deepclone": "For best performance"
-            },
-            "type": "library",
-            "extra": {
-                "thanks": {
-                    "url": "https://github.com/symfony/polyfill",
-                    "name": "symfony/polyfill"
-                }
-            },
-            "autoload": {
-                "files": [
-                    "bootstrap.php"
-                ],
-                "psr-4": {
-                    "Symfony\\Polyfill\\DeepClone\\": ""
-                },
-                "classmap": [
-                    "Resources/stubs"
-                ]
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
-                },
-                {
-                    "name": "Symfony Community",
-                    "homepage": "https://symfony.com/contributors"
-                }
-            ],
-            "description": "Symfony polyfill for the deepclone extension",
-            "homepage": "https://symfony.com",
-            "keywords": [
-                "compatibility",
-                "deepclone",
-                "polyfill",
-                "portable",
-                "shim"
-            ],
-            "support": {
-                "source": "https://github.com/symfony/polyfill-deepclone/tree/v1.43.2"
-            },
-            "funding": [
-                {
-                    "url": "https://symfony.com/sponsor",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://github.com/fabpot",
-                    "type": "github"
-                },
-                {
-                    "url": "https://github.com/nicolas-grekas",
-                    "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
-                    "type": "tidelift"
-                }
-            ],
-            "time": "2026-10-14T07:17:09+00:00"
-        },
-        {
             "name": "symfony/polyfill-iconv",
             "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-iconv.git",
+                "reference": "254724d95fe01b679cd97d88786e9623ee00bfb7"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/polyfill-iconv/v1.43.0/symfony-polyfill-iconv-v1.43.0",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/polyfill-iconv/v1.43.0/symfony-polyfill-iconv-v1.43.0",
                 "reference": "254724d95fe01b679cd97d88786e9623ee00bfb7",
                 "shasum": ""
             },
@@ -2947,6 +3438,7 @@
                     "Symfony\\Polyfill\\Iconv\\": ""
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2995,9 +3487,14 @@
         {
             "name": "symfony/polyfill-intl-grapheme",
             "version": "v1.43.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-intl-grapheme.git",
+                "reference": "5a8f33c87aeecffce24e721b5064fab05f4becf8"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/polyfill-intl-grapheme/v1.43.3/symfony-polyfill-intl-grapheme-v1.43.3",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/polyfill-intl-grapheme/v1.43.3/symfony-polyfill-intl-grapheme-v1.43.3",
                 "reference": "5a8f33c87aeecffce24e721b5064fab05f4becf8",
                 "shasum": ""
             },
@@ -3022,6 +3519,7 @@
                     "Symfony\\Polyfill\\Intl\\Grapheme\\": ""
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3071,9 +3569,14 @@
         {
             "name": "symfony/polyfill-intl-idn",
             "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-intl-idn.git",
+                "reference": "533d68cf99c8f8ee2e8893c59ed59192e92cfd74"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/polyfill-intl-idn/v1.43.0/symfony-polyfill-intl-idn-v1.43.0",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/polyfill-intl-idn/v1.43.0/symfony-polyfill-intl-idn-v1.43.0",
                 "reference": "533d68cf99c8f8ee2e8893c59ed59192e92cfd74",
                 "shasum": ""
             },
@@ -3099,6 +3602,7 @@
                     "Symfony\\Polyfill\\Intl\\Idn\\": ""
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3152,9 +3656,14 @@
         {
             "name": "symfony/polyfill-intl-normalizer",
             "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-intl-normalizer.git",
+                "reference": "ebd57ccc7edb93d632e184efbe7693d2517bab3b"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/polyfill-intl-normalizer/v1.43.0/symfony-polyfill-intl-normalizer-v1.43.0",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/polyfill-intl-normalizer/v1.43.0/symfony-polyfill-intl-normalizer-v1.43.0",
                 "reference": "ebd57ccc7edb93d632e184efbe7693d2517bab3b",
                 "shasum": ""
             },
@@ -3182,6 +3691,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3231,9 +3741,14 @@
         {
             "name": "symfony/polyfill-mbstring",
             "version": "v1.43.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-mbstring.git",
+                "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/polyfill-mbstring/v1.43.3/symfony-polyfill-mbstring-v1.43.3",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/polyfill-mbstring/v1.43.3/symfony-polyfill-mbstring-v1.43.3",
                 "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a",
                 "shasum": ""
             },
@@ -3262,6 +3777,7 @@
                     "Symfony\\Polyfill\\Mbstring\\": ""
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3310,9 +3826,14 @@
         {
             "name": "symfony/polyfill-php80",
             "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-php80.git",
+                "reference": "9c6a5d6b01ca51d486c813e9a9c0ed55f208bb74"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/polyfill-php80/v1.43.0/symfony-polyfill-php80-v1.43.0",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/polyfill-php80/v1.43.0/symfony-polyfill-php80-v1.43.0",
                 "reference": "9c6a5d6b01ca51d486c813e9a9c0ed55f208bb74",
                 "shasum": ""
             },
@@ -3337,6 +3858,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3388,9 +3910,14 @@
         {
             "name": "symfony/polyfill-php83",
             "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-php83.git",
+                "reference": "80ccff923a8d61f73ebe9da0aa94e25232f004ce"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/polyfill-php83/v1.43.0/symfony-polyfill-php83-v1.43.0",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/polyfill-php83/v1.43.0/symfony-polyfill-php83-v1.43.0",
                 "reference": "80ccff923a8d61f73ebe9da0aa94e25232f004ce",
                 "shasum": ""
             },
@@ -3415,6 +3942,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3462,9 +3990,14 @@
         {
             "name": "symfony/polyfill-php84",
             "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-php84.git",
+                "reference": "22c6548499cbe5c5bb072fc0c42312dff062a015"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/polyfill-php84/v1.43.0/symfony-polyfill-php84-v1.43.0",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/polyfill-php84/v1.43.0/symfony-polyfill-php84-v1.43.0",
                 "reference": "22c6548499cbe5c5bb072fc0c42312dff062a015",
                 "shasum": ""
             },
@@ -3489,6 +4022,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3536,9 +4070,14 @@
         {
             "name": "symfony/polyfill-php85",
             "version": "v1.44.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-php85.git",
+                "reference": "94c794cb5ba51784bc259f11e9f128593297d8dc"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/polyfill-php85/v1.44.0/symfony-polyfill-php85-v1.44.0",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/polyfill-php85/v1.44.0/symfony-polyfill-php85-v1.44.0",
                 "reference": "94c794cb5ba51784bc259f11e9f128593297d8dc",
                 "shasum": ""
             },
@@ -3563,6 +4102,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3610,9 +4150,14 @@
         {
             "name": "symfony/polyfill-php86",
             "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-php86.git",
+                "reference": "8840df45b24f33a49dc419fa18dc0057231ae1d8"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/polyfill-php86/v1.43.0/symfony-polyfill-php86-v1.43.0",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/polyfill-php86/v1.43.0/symfony-polyfill-php86-v1.43.0",
                 "reference": "8840df45b24f33a49dc419fa18dc0057231ae1d8",
                 "shasum": ""
             },
@@ -3637,6 +4182,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3684,9 +4230,14 @@
         {
             "name": "symfony/process",
             "version": "v7.4.24",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/process.git",
+                "reference": "e88ac51768062ad548bf2f900c52231e7e83e475"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/process/v7.4.24/symfony-process-v7.4.24",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/process/v7.4.24/symfony-process-v7.4.24",
                 "reference": "e88ac51768062ad548bf2f900c52231e7e83e475",
                 "shasum": ""
             },
@@ -3702,6 +4253,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3743,9 +4295,14 @@
         {
             "name": "symfony/psr-http-message-bridge",
             "version": "v7.4.24",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/psr-http-message-bridge.git",
+                "reference": "c45b7b6cc7ca77b9e283be11a4155bf4d098caa9"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/psr-http-message-bridge/v7.4.24/symfony-psr-http-message-bridge-v7.4.24",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/psr-http-message-bridge/v7.4.24/symfony-psr-http-message-bridge-v7.4.24",
                 "reference": "c45b7b6cc7ca77b9e283be11a4155bf4d098caa9",
                 "shasum": ""
             },
@@ -3778,6 +4335,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3825,9 +4383,14 @@
         {
             "name": "symfony/routing",
             "version": "v7.4.24",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/routing.git",
+                "reference": "63fd985c6afe7ac69f89fb90a72715ca20cddc08"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/routing/v7.4.24/symfony-routing-v7.4.24",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/routing/v7.4.24/symfony-routing-v7.4.24",
                 "reference": "63fd985c6afe7ac69f89fb90a72715ca20cddc08",
                 "shasum": ""
             },
@@ -3857,6 +4420,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3904,9 +4468,14 @@
         {
             "name": "symfony/runtime",
             "version": "v7.4.24",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/runtime.git",
+                "reference": "c3db4f5e95d7c16c2fa220c11bdebea220143f3d"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/runtime/v7.4.24/symfony-runtime-v7.4.24",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/runtime/v7.4.24/symfony-runtime-v7.4.24",
                 "reference": "c3db4f5e95d7c16c2fa220c11bdebea220143f3d",
                 "shasum": ""
             },
@@ -3939,6 +4508,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3982,11 +4552,16 @@
         },
         {
             "name": "symfony/serializer",
-            "version": "v7.4.24",
+            "version": "v7.4.25",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/serializer.git",
+                "reference": "95bea3dda2008f543f12087a31ad20281d6e1689"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/serializer/v7.4.24/symfony-serializer-v7.4.24",
-                "reference": "799d852c9f522528576a8a8789f95f2c6ea4d738",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/serializer/v7.4.25/symfony-serializer-v7.4.25",
+                "reference": "95bea3dda2008f543f12087a31ad20281d6e1689",
                 "shasum": ""
             },
             "require": {
@@ -4040,6 +4615,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4056,7 +4632,7 @@
             "description": "Handles serializing and deserializing data structures, including object graphs, into array structures or other formats like XML and JSON.",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/serializer/tree/v7.4.24"
+                "source": "https://github.com/symfony/serializer/tree/v7.4.25"
             },
             "funding": [
                 {
@@ -4076,15 +4652,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T18:01:43+00:00"
+            "time": "2026-11-27T13:49:14+00:00"
         },
         {
             "name": "symfony/service-contracts",
-            "version": "v3.8.1",
+            "version": "v3.7.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/service-contracts.git",
+                "reference": "15e6a07ec2a2c75ceb1b21dd98105ee8456d2257"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/service-contracts/v3.8.1/symfony-service-contracts-v3.8.1",
-                "reference": "052852a96fd5e5ebdb617dba22031e41a3300fb5",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/service-contracts/v3.7.3/symfony-service-contracts-v3.7.3",
+                "reference": "15e6a07ec2a2c75ceb1b21dd98105ee8456d2257",
                 "shasum": ""
             },
             "require": {
@@ -4102,7 +4683,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.8-dev"
+                    "dev-main": "3.7-dev"
                 }
             },
             "autoload": {
@@ -4113,6 +4694,7 @@
                     "/Test/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4137,7 +4719,7 @@
                 "standards"
             ],
             "support": {
-                "source": "https://github.com/symfony/service-contracts/tree/v3.8.1"
+                "source": "https://github.com/symfony/service-contracts/tree/v3.7.3"
             },
             "funding": [
                 {
@@ -4157,33 +4739,39 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-20T17:38:25+00:00"
+            "time": "2026-07-27T15:39:01+00:00"
         },
         {
             "name": "symfony/string",
-            "version": "v8.1.12",
+            "version": "v7.4.25",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/string.git",
+                "reference": "93c0ef02c1548d3b9498e8c4cc92f77106ca5d46"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/string/v8.1.12/symfony-string-v8.1.12",
-                "reference": "b3f937ce8203f33efea3cce084ad4a9f0cce97c5",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/string/v7.4.25/symfony-string-v7.4.25",
+                "reference": "93c0ef02c1548d3b9498e8c4cc92f77106ca5d46",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.4.1",
-                "symfony/polyfill-ctype": "^1.8",
-                "symfony/polyfill-intl-grapheme": "^1.33",
-                "symfony/polyfill-intl-normalizer": "^1.0",
-                "symfony/polyfill-mbstring": "^1.0"
+                "php": ">=8.2",
+                "symfony/deprecation-contracts": "^2.5|^3.0",
+                "symfony/polyfill-ctype": "~1.8",
+                "symfony/polyfill-intl-grapheme": "~1.33",
+                "symfony/polyfill-intl-normalizer": "~1.0",
+                "symfony/polyfill-mbstring": "~1.0"
             },
             "conflict": {
                 "symfony/translation-contracts": "<2.5"
             },
             "require-dev": {
-                "symfony/emoji": "^7.4|^8.0",
-                "symfony/http-client": "^7.4|^8.0",
-                "symfony/intl": "^7.4|^8.0",
+                "symfony/emoji": "^7.1|^8.0",
+                "symfony/http-client": "^6.4|^7.0|^8.0",
+                "symfony/intl": "^6.4|^7.0|^8.0",
                 "symfony/translation-contracts": "^2.5|^3.0",
-                "symfony/var-exporter": "^7.4|^8.0"
+                "symfony/var-exporter": "^6.4|^7.0|^8.0"
             },
             "type": "library",
             "autoload": {
@@ -4197,6 +4785,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4221,7 +4810,7 @@
                 "utf8"
             ],
             "support": {
-                "source": "https://github.com/symfony/string/tree/v8.1.12"
+                "source": "https://github.com/symfony/string/tree/v7.4.25"
             },
             "funding": [
                 {
@@ -4241,15 +4830,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T15:59:55+00:00"
+            "time": "2026-11-25T18:09:18+00:00"
         },
         {
             "name": "symfony/translation-contracts",
-            "version": "v3.8.1",
+            "version": "v3.7.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/translation-contracts.git",
+                "reference": "ccb206b98faccc511ebae8e5fad50f2dc0b30621"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/translation-contracts/v3.8.1/symfony-translation-contracts-v3.8.1",
-                "reference": "0a3ae917402632fcba2aeddae9c98332f3d7dd05",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/translation-contracts/v3.7.1/symfony-translation-contracts-v3.7.1",
+                "reference": "ccb206b98faccc511ebae8e5fad50f2dc0b30621",
                 "shasum": ""
             },
             "require": {
@@ -4262,7 +4856,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.8-dev"
+                    "dev-main": "3.7-dev"
                 }
             },
             "autoload": {
@@ -4273,6 +4867,7 @@
                     "/Test/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4297,7 +4892,7 @@
                 "standards"
             ],
             "support": {
-                "source": "https://github.com/symfony/translation-contracts/tree/v3.8.1"
+                "source": "https://github.com/symfony/translation-contracts/tree/v3.7.1"
             },
             "funding": [
                 {
@@ -4317,15 +4912,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-03T08:17:19+00:00"
+            "time": "2026-06-05T06:23:12+00:00"
         },
         {
             "name": "symfony/validator",
-            "version": "v7.4.24",
+            "version": "v7.4.25",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/validator.git",
+                "reference": "166d6a34e66e89571022983d4c3e9485bd8f3c49"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/validator/v7.4.24/symfony-validator-v7.4.24",
-                "reference": "d0191f043a7d7f677eb4d016572924d40baab2d9",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/validator/v7.4.25/symfony-validator-v7.4.25",
+                "reference": "166d6a34e66e89571022983d4c3e9485bd8f3c49",
                 "shasum": ""
             },
             "require": {
@@ -4379,6 +4979,7 @@
                     "/Resources/bin/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4395,7 +4996,7 @@
             "description": "Provides tools to validate values",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/validator/tree/v7.4.24"
+                "source": "https://github.com/symfony/validator/tree/v7.4.25"
             },
             "funding": [
                 {
@@ -4415,30 +5016,35 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-25T08:05:02+00:00"
+            "time": "2026-11-25T12:48:49+00:00"
         },
         {
             "name": "symfony/var-dumper",
-            "version": "v8.1.12",
+            "version": "v7.4.24",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/var-dumper.git",
+                "reference": "04112d9b77043f1ffb2d70d78aaf09c067c80079"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/var-dumper/v8.1.12/symfony-var-dumper-v8.1.12",
-                "reference": "f681b9e07afd027556e5b1eda96fcad5a27a2b98",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/var-dumper/v7.4.24/symfony-var-dumper-v7.4.24",
+                "reference": "04112d9b77043f1ffb2d70d78aaf09c067c80079",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.4.1",
-                "symfony/polyfill-mbstring": "^1.0"
+                "php": ">=8.2",
+                "symfony/deprecation-contracts": "^2.5|^3",
+                "symfony/polyfill-mbstring": "~1.0"
             },
             "conflict": {
-                "symfony/console": "<7.4",
-                "symfony/error-handler": "<7.4"
+                "symfony/console": "<6.4"
             },
             "require-dev": {
-                "symfony/console": "^7.4|^8.0",
-                "symfony/http-kernel": "^7.4|^8.0",
-                "symfony/process": "^7.4|^8.0",
-                "symfony/uid": "^7.4|^8.0",
+                "symfony/console": "^6.4|^7.0|^8.0",
+                "symfony/http-kernel": "^6.4|^7.0|^8.0",
+                "symfony/process": "^6.4|^7.0|^8.0",
+                "symfony/uid": "^6.4|^7.0|^8.0",
                 "twig/twig": "^3.12|^4.0"
             },
             "bin": [
@@ -4456,6 +5062,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4476,7 +5083,7 @@
                 "dump"
             ],
             "support": {
-                "source": "https://github.com/symfony/var-dumper/tree/v8.1.12"
+                "source": "https://github.com/symfony/var-dumper/tree/v7.4.24"
             },
             "funding": [
                 {
@@ -4496,26 +5103,30 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-12T10:29:11+00:00"
+            "time": "2026-11-12T10:19:45+00:00"
         },
         {
             "name": "symfony/var-exporter",
-            "version": "v8.1.10",
+            "version": "v7.4.22",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/var-exporter.git",
+                "reference": "6c967db30708068f6eaedb6ed37973bd86de2241"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/var-exporter/v8.1.10/symfony-var-exporter-v8.1.10",
-                "reference": "e94442cdefc1df995528d26acb40d25c2d50504d",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/var-exporter/v7.4.22/symfony-var-exporter-v7.4.22",
+                "reference": "6c967db30708068f6eaedb6ed37973bd86de2241",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.4.1",
-                "symfony/deprecation-contracts": "^2.5|^3",
-                "symfony/polyfill-deepclone": "^1.43.1"
+                "php": ">=8.2",
+                "symfony/deprecation-contracts": "^2.5|^3"
             },
             "require-dev": {
-                "symfony/property-access": "^7.4|^8.0",
-                "symfony/serializer": "^7.4|^8.0",
-                "symfony/var-dumper": "^7.4|^8.0"
+                "symfony/property-access": "^6.4|^7.0|^8.0",
+                "symfony/serializer": "^6.4|^7.0|^8.0",
+                "symfony/var-dumper": "^6.4|^7.0|^8.0"
             },
             "type": "library",
             "autoload": {
@@ -4526,6 +5137,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4539,12 +5151,11 @@
                     "homepage": "https://symfony.com/contributors"
                 }
             ],
-            "description": "Provides tools to export, instantiate, hydrate, clone and lazy-load PHP objects",
+            "description": "Allows exporting any serializable PHP data structure to plain PHP code",
             "homepage": "https://symfony.com",
             "keywords": [
                 "clone",
                 "construct",
-                "deep-clone",
                 "export",
                 "hydrate",
                 "instantiate",
@@ -4553,7 +5164,7 @@
                 "serialize"
             ],
             "support": {
-                "source": "https://github.com/symfony/var-exporter/tree/v8.1.10"
+                "source": "https://github.com/symfony/var-exporter/tree/v7.4.22"
             },
             "funding": [
                 {
@@ -4573,15 +5184,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-22T14:30:01+00:00"
+            "time": "2026-10-22T14:50:44+00:00"
         },
         {
             "name": "symfony/yaml",
-            "version": "v7.4.24",
+            "version": "v7.4.25",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/yaml.git",
+                "reference": "539dd469c25466d7225d6cadac1795201c9cf454"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/symfony/yaml/v7.4.24/symfony-yaml-v7.4.24",
-                "reference": "f97f59f67644c715788d1bde4d81186e48ee1dbf",
+                "url": "https://nexus.example.org/repository/composer-php/symfony/yaml/v7.4.25/symfony-yaml-v7.4.25",
+                "reference": "539dd469c25466d7225d6cadac1795201c9cf454",
                 "shasum": ""
             },
             "require": {
@@ -4607,6 +5223,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4623,7 +5240,7 @@
             "description": "Loads and dumps YAML files",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/yaml/tree/v7.4.24"
+                "source": "https://github.com/symfony/yaml/tree/v7.4.25"
             },
             "funding": [
                 {
@@ -4643,14 +5260,19 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-16T12:32:16+00:00"
+            "time": "2026-11-27T13:07:44+00:00"
         },
         {
             "name": "twig/html-extra",
             "version": "v3.31.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/twigphp/html-extra.git",
+                "reference": "e25770102c1447ba769fedb76552864a7c82d900"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/twig/html-extra/v3.31.1/twig-html-extra-v3.31.1",
+                "url": "https://nexus.example.org/repository/composer-php/twig/html-extra/v3.31.1/twig-html-extra-v3.31.1",
                 "reference": "e25770102c1447ba769fedb76552864a7c82d900",
                 "shasum": ""
             },
@@ -4675,6 +5297,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4710,9 +5333,14 @@
         {
             "name": "twig/twig",
             "version": "v3.31.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/twigphp/Twig.git",
+                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+            },
             "dist": {
                 "type": "zip",
-                "url": "http://127.0.0.1:18096/repository/composer-test-expanded/twig/twig/v3.31.1/twig-twig-v3.31.1",
+                "url": "https://nexus.example.org/repository/composer-php/twig/twig/v3.31.1/twig-twig-v3.31.1",
                 "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
                 "shasum": ""
             },
@@ -4740,6 +5368,7 @@
                     "Twig\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -4788,7 +5417,9 @@
     "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
-    "platform": {},
+    "platform": {
+        "ext-pdo_sqlite": "*"
+    },
     "platform-dev": {},
     "plugin-api-version": "2.9.0"
 }

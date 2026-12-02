@@ -67,7 +67,7 @@ composer require psr/log
 composer require drupal/nbsp
 ```
 
-Container desselben Compose-Projekts erreichen die Gruppe intern unter `http://nexus:8081/repository/composer-group/`. Das vorhandene Demo-Projekt samt Lockfile verweist auf die frühere Testinstanz auf Port 18096. Der oben beschriebene Container-Test erzeugt sein Lockfile jeweils neu mit der Adresse des Compose-Stacks. [Demo-Projekt](../composer-nexus-demo/composer.json)
+Container desselben Compose-Projekts erreichen die Gruppe intern unter `http://nexus:8081/repository/composer-group/`. Das separate Demo-Projekt verwendet die beiden HTTPS-Beispielquellen aus der Projekt-README. Der oben beschriebene Container-Test erzeugt sein Lockfile jeweils neu mit der Adresse des Compose-Stacks. [Demo-Projekt](../composer-nexus-demo/composer.json)
 
 ## Stack stoppen
 

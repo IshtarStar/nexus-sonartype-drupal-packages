@@ -1,1 +1,5 @@
 /vendor/
+/web/
+/recipes/
+/.editorconfig
+/.gitattributes
