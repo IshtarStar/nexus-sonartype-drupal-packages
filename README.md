@@ -48,6 +48,15 @@ Ersetze die bisherigen Drupal- und Packagist-Einträge in der Projekt-`composer.
 
 Die Demo verwendet Drupal 11 mit der Paketstruktur von `drupal/recommended-project`, dem Scaffold-Plugin und dem Modul `drupal/nbsp`. Du brauchst Composer 2 und PHP mit den von Drupal geforderten Erweiterungen sowie `pdo_sqlite`. Der Smoke-Test verwendet `sh` und `curl`. [Demo-Konfiguration](composer-nexus-demo/composer.json)
 
+Lade vor der Installation beide ZIPs unter **Upload → composer-hosted** in euren Nexus. Sie enthalten die kompilierten Bibliotheken und jeweils eine `composer.json` mit Paketname und Version. Die Demo bezieht beide Archive über `composer-php`.
+
+| Hosted-ZIP | Quelle | Installationspfad |
+| --- | --- | --- |
+| [noli42/chosen 3.1.4](composer-nexus-demo/hosted/noli42-chosen-3.1.4.zip) | [Chosen-Release](https://github.com/noli42/chosen/releases/tag/3.1.4) | `web/libraries/chosen/` |
+| [ckeditor-plugin/link 4.22.1](composer-nexus-demo/hosted/ckeditor-plugin-link-4.22.1.zip) | [CKEditor-4-Plugin](https://download.ckeditor.com/link/releases/link_4.22.1.zip) | `web/libraries/link/` |
+
+Das Link-Plugin gehört zu CKEditor 4. Die Drupal-11-Demo prüft seine Bereitstellung als Bibliothek.
+
 Kopiere für eure Instanz die Dateien `composer.json` und `smoke-test.sh` aus `composer-nexus-demo/` in ein leeres Verzeichnis und ersetze in der JSON-Datei `nexus.example.org` in beiden Repository-URLs durch euren Nexus-Host. Führe in diesem Verzeichnis aus:
 
 ```bash
@@ -59,7 +68,7 @@ php -S 127.0.0.1:8888 -t web web/.ht.router.php
 
 ## Automatisierter Integrationstest
 
-Der GitHub-Actions-Workflow startet für Pushes und Pull Requests eine frische Nexus-Instanz (3.96.3) mit der oben beschriebenen Routing-Regel. Composer erstellt ein frisches `drupal/recommended-project` (Drupal 11) über Nexus. Mit der eingecheckten Demo-Konfiguration installiert er deren Abhängigkeiten inklusive `drupal/nbsp` und zusätzlich ein Testpaket aus `composer-hosted`. Der Test prüft die installierten Archive und die Versionspfade für Core und Scaffold. Danach installiert er das Drupal-Standardprofil mit SQLite und ruft die Startseite per HTTP ab. Ein fehlgeschlagener Download lässt den Job fehlschlagen. [Workflow](.github/workflows/composer-nexus.yml)
+Der GitHub-Actions-Workflow startet für Pushes und Pull Requests eine frische Nexus-Instanz (3.96.3) mit der oben beschriebenen Routing-Regel. Composer erstellt ein frisches `drupal/recommended-project` (Drupal 11) über Nexus. Mit der eingecheckten Demo-Konfiguration installiert er deren Abhängigkeiten inklusive `drupal/nbsp` und die beiden zuvor in `composer-hosted` hochgeladenen ZIP-Pakete. Der Test prüft die installierten Archivquellen, die JavaScript-Dateien beider Bibliotheken und die Versionspfade für Core und Scaffold. Danach installiert er das Drupal-Standardprofil mit SQLite und ruft die Startseite per HTTP ab. Ein fehlgeschlagener Download lässt den Job fehlschlagen. [Workflow](.github/workflows/composer-nexus.yml)
 
 Der Test benötigt die Zustimmung zur [Nexus Community Edition EULA](https://links.sonatype.com/products/nxrm/ce-eula). Setze bei Zustimmung unter **Settings → Secrets and variables → Actions → Variables** die Repository-Variable `NEXUS_ACCEPT_EULA` auf `true`. Lokal kannst du denselben Test mit Docker Compose ab 2.24.4 starten:
 

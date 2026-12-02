@@ -139,21 +139,33 @@ def configure_repositories(nexus):
     })
 
 
+def upload_package(nexus, repository, manifest, archive):
+    name, version = manifest["name"], manifest["version"]
+    base = f"/repository/{repository}/"
+    metadata = nexus.request("GET", base + f"p2/{name}.json", optional=True) or {}
+    if any(item.get("version") == version for item in metadata.get("packages", {}).get(name, [])):
+        return
+    nexus.request("PUT", base, archive)
+    print(f"Hochgeladen: {name} {version} nach {repository}", flush=True)
+
+
 def seed_fixtures(nexus):
+    if README_LAYOUT:
+        hosted_dir = Path(__file__).with_name("hosted")
+        for path in sorted(hosted_dir.glob("*.zip")):
+            with zipfile.ZipFile(path) as archive:
+                manifest = json.loads(archive.read("composer.json"))
+            upload_package(nexus, "composer-hosted", manifest, path.read_bytes())
+        return
+
     for number, repository in enumerate(HOSTED, start=1):
         name = f"example-lab/fixture-{number}"
-        base = f"/repository/{repository}/"
-        metadata = nexus.request("GET", base + f"p2/{name}.json", optional=True) or {}
-        versions = metadata.get("packages", {}).get(name, [])
-        if any(version.get("version") == "1.0.0" for version in versions):
-            continue
         manifest = {"name": name, "version": "1.0.0", "type": "library",
                     "description": "Testpaket für die lokale Nexus-Composer-Gruppe"}
         body = io.BytesIO()
         with zipfile.ZipFile(body, "w", zipfile.ZIP_DEFLATED) as archive:
             archive.writestr("composer.json", json.dumps(manifest))
-        nexus.request("PUT", base, body.getvalue())
-        print(f"Hochgeladen: {name} 1.0.0 nach {repository}", flush=True)
+        upload_package(nexus, repository, manifest, body.getvalue())
 
 
 def main():

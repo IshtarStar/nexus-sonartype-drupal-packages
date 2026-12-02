@@ -5,6 +5,7 @@ set -eu
 : "${NEXUS_DRUPAL_URL:?URL des Drupal-Proxys fehlt}"
 export NEXUS_GROUP_URL="${NEXUS_GROUP_URL%/}/" NEXUS_DRUPAL_URL="${NEXUS_DRUPAL_URL%/}/"
 demo_manifest=${DEMO_MANIFEST:-"$(cd "$(dirname "$0")/../composer-nexus-demo" && pwd)/composer.json"}
+export DEMO_LOCK="$(dirname "$demo_manifest")/composer.lock"
 workdir=$(mktemp -d)
 cleanup() {
     chmod -R u+w "$workdir"
@@ -45,7 +46,6 @@ php <<'PHP'
 $project = json_decode(file_get_contents('composer.json'), false, 512, JSON_THROW_ON_ERROR);
 $config = json_decode(file_get_contents(getenv('COMPOSER_HOME') . '/config.json'), false, 512, JSON_THROW_ON_ERROR);
 $project->repositories = $config->repositories;
-$project->require->{'example-lab/fixture-1'} = '1.0.0';
 file_put_contents('composer.json', json_encode($project, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
 PHP
 rm -f composer.lock
@@ -57,10 +57,20 @@ $drupal = getenv('NEXUS_DRUPAL_URL');
 $lock = json_decode(file_get_contents('composer.lock'), true, 512, JSON_THROW_ON_ERROR);
 $manifest = json_decode(file_get_contents('vendor/composer/installed.json'), true, 512, JSON_THROW_ON_ERROR);
 $installed = array_column($manifest['packages'], null, 'name');
-$required = ['psr/log', 'drupal/core', 'drupal/core-composer-scaffold', 'drupal/nbsp', 'example-lab/fixture-1'];
+$required = ['psr/log', 'drupal/core', 'drupal/core-composer-scaffold', 'drupal/nbsp', 'noli42/chosen', 'ckeditor-plugin/link'];
 foreach ($required as $name) {
     if (!isset($installed[$name])) {
         throw new RuntimeException("Paket fehlt: $name");
+    }
+}
+$demoLock = json_decode(file_get_contents(getenv('DEMO_LOCK')), true, 512, JSON_THROW_ON_ERROR);
+$lockedPackages = array_column($demoLock['packages'], null, 'name');
+foreach (['noli42/chosen', 'ckeditor-plugin/link'] as $name) {
+    $dist = $lockedPackages[$name]['dist'];
+    $url = $installed[$name]['dist']['url'];
+    if (parse_url($url, PHP_URL_PATH) !== parse_url($dist['url'], PHP_URL_PATH)
+        || sha1_file($url) !== $dist['shasum']) {
+        throw new RuntimeException("Hosted-Archiv stimmt nicht mit dem Demo-Lockfile überein: $url");
     }
 }
 foreach ($lock['packages'] as $package) {
@@ -80,6 +90,8 @@ foreach ($lock['packages'] as $package) {
 }
 PHP
 
+test -s web/libraries/chosen/chosen.min.js
+test -s web/libraries/link/plugin.js
 test -f web/index.php
 composer --no-interaction demo-site-install -- --quiet
 composer --no-interaction demo-smoke-test

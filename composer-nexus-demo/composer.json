@@ -26,13 +26,15 @@
     "sort-packages": true
   },
   "require": {
+    "ckeditor-plugin/link": "4.22.1",
     "composer/installers": "^2.3",
     "drupal/core-composer-scaffold": "^11.4",
-    "drupal/core-recipe-unpack": "^11.4",
     "drupal/core-project-message": "^11.4",
+    "drupal/core-recipe-unpack": "^11.4",
     "drupal/core-recommended": "^11.4",
     "drupal/nbsp": "^3.1",
-    "ext-pdo_sqlite": "*"
+    "ext-pdo_sqlite": "*",
+    "noli42/chosen": "3.1.4"
   },
   "extra": {
     "drupal-scaffold": {

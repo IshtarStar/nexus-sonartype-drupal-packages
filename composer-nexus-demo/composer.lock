@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "434df90849e5bbb38ae575fab9065d29",
+    "content-hash": "24db864b92c8aec701e28d111bdeee45",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -61,6 +61,23 @@
                 "source": "https://github.com/asm89/stack-cors/tree/v2.4.0"
             },
             "time": "2026-01-28T13:08:04+00:00"
+        },
+        {
+            "name": "ckeditor-plugin/link",
+            "version": "4.22.1",
+            "type": "drupal-library",
+            "description": "Link plugin for CKEditor 4",
+            "license": [
+                "GPL-2.0-or-later",
+                "LGPL-2.1-or-later",
+                "MPL-1.1"
+            ],
+            "homepage": "https://ckeditor.com/cke4/addon/link",
+            "dist": {
+                "type": "zip",
+                "url": "https://nexus.example.org/repository/composer-php/ckeditor-plugin/link/4.22.1/ckeditor-plugin-link-4.22.1",
+                "shasum": "25baa40f055e1f9dd3c62f0d32c57b1b6e5d6e8c"
+            }
         },
         {
             "name": "composer/installers",
@@ -1493,6 +1510,19 @@
                 "source": "https://github.com/mck89/peast/tree/v1.17.7"
             },
             "time": "2026-07-21T11:56:06+00:00"
+        },
+        {
+            "name": "noli42/chosen",
+            "version": "3.1.4",
+            "type": "drupal-library",
+            "description": "Chosen select box library",
+            "license": "MIT",
+            "homepage": "https://github.com/noli42/chosen",
+            "dist": {
+                "type": "zip",
+                "url": "https://nexus.example.org/repository/composer-php/noli42/chosen/3.1.4/noli42-chosen-3.1.4",
+                "shasum": "679e99266cfff9999db4504cfa210e9d158cc73e"
+            }
         },
         {
             "name": "pear/archive_tar",

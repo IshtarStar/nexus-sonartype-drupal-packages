@@ -2,11 +2,14 @@ services:
   nexus:
     ports: !reset []
   bootstrap:
+    volumes:
+      - ./composer-nexus-demo/hosted:/app/hosted:ro
     environment:
       NEXUS_LAYOUT: readme
   composer-test:
     volumes:
       - ./composer-nexus-demo/composer.json:/demo/composer.json:ro
+      - ./composer-nexus-demo/composer.lock:/demo/composer.lock:ro
       - ./composer-nexus-demo/smoke-test.sh:/demo/smoke-test.sh:ro
     environment:
       DEMO_MANIFEST: /demo/composer.json
