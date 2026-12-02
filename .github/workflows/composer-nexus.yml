@@ -1,0 +1,24 @@
+name: Composer über Nexus
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  composer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSE_FILE: docker-compose.yml:docker/compose.readme.yml
+      COMPOSE_PROJECT_NAME: nexus-readme-test
+      NEXUS_ACCEPT_EULA: ${{ vars.NEXUS_ACCEPT_EULA }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Composer-Pakete über beide Nexus-Quellen installieren und prüfen
+        run: docker compose run --rm --build composer-test
+      - name: Nexus-Protokoll bei Fehlern anzeigen
+        if: failure()
+        run: docker compose logs --tail=120 nexus bootstrap
+      - name: Testinstanz entfernen
+        if: always()
+        run: docker compose down -v

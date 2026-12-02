@@ -1,0 +1,17 @@
+services:
+  nexus:
+    ports: !reset []
+  metadata:
+    profiles: ["adapter"]
+  bootstrap:
+    depends_on: !override
+      nexus:
+        condition: service_healthy
+    environment:
+      NEXUS_LAYOUT: readme
+      PACKAGIST_REMOTE_URL: https://repo.packagist.org/
+  composer-test:
+    environment:
+      NEXUS_GROUP_URL: http://nexus:8081/repository/composer-php/
+      NEXUS_DRUPAL_URL: http://nexus:8081/repository/composer-drupal/
+    entrypoint: ["/usr/local/bin/test-drupal"]

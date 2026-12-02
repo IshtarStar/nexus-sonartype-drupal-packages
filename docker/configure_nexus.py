@@ -17,7 +17,8 @@ import zipfile
 NEXUS = os.environ.get("NEXUS_URL", "http://nexus:8081").rstrip("/")
 API = "/service/rest/v1/"
 PACKAGIST = os.environ.get("PACKAGIST_REMOTE_URL", "http://127.0.0.1:18097/")
-HOSTED = ["composer-hosted-1", "composer-hosted-2"]
+README_LAYOUT = os.environ.get("NEXUS_LAYOUT") == "readme"
+HOSTED = ["composer-hosted"] if README_LAYOUT else ["composer-hosted-1", "composer-hosted-2"]
 RULE = "composer-drupal-stable"
 STORAGE = {"blobStoreName": "default", "strictContentTypeValidation": True}
 
@@ -91,6 +92,9 @@ def configure_access(nexus):
     if not anonymous["enabled"]:
         nexus.request("PUT", API + "security/anonymous", {**anonymous, "enabled": True})
 
+    if README_LAYOUT:
+        return
+
     host = urlsplit(PACKAGIST).hostname
     if not host:
         raise ValueError("PACKAGIST_REMOTE_URL muss eine absolute URL mit Host sein.")
@@ -128,9 +132,13 @@ def configure_repositories(nexus):
             "negativeCache": {"enabled": False, "timeToLive": 1},
             "httpClient": {"blocked": False, "autoBlock": False},
         })
+    members = list(HOSTED)
+    if not README_LAYOUT:
+        members.append("composer-drupal")
+    members.append("composer-packagist")
     nexus.configure("repositories/composer/group", {
-        "name": "composer-group", "online": True, "storage": STORAGE,
-        "group": {"memberNames": [*HOSTED, "composer-drupal", "composer-packagist"]},
+        "name": "composer-php" if README_LAYOUT else "composer-group", "online": True, "storage": STORAGE,
+        "group": {"memberNames": members},
     })
 
 
@@ -164,7 +172,7 @@ def main():
     configure_access(nexus)
     configure_repositories(nexus)
     seed_fixtures(nexus)
-    print("Composer-Gruppe und beide Hosted-Testpakete sind bereit.", flush=True)
+    print("Composer-Gruppe und Hosted-Testpakete sind bereit.", flush=True)
 
 
 if __name__ == "__main__":

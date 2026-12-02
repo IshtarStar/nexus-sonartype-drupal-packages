@@ -52,4 +52,18 @@ composer --no-cache --no-plugins --no-scripts require --prefer-dist psr/log drup
 
 Prüfe in der `composer.lock` das Feld `dist.url`: Für `drupal/nbsp` erwartest du `/repository/composer-drupal/`, für `psr/log` und `drupal/core` den Gruppenpfad `/repository/composer-php/`.
 
+## Automatisierter Integrationstest
+
+Der GitHub-Actions-Workflow startet für Pushes und Pull Requests eine frische Nexus-Instanz (3.96.3) mit der oben beschriebenen Routing-Regel. Composer erstellt ein frisches `drupal/recommended-project` (Drupal 11) über Nexus und installiert die Abhängigkeiten, `drupal/nbsp` und ein Paket aus `composer-hosted`. Der Test prüft die installierten Archive und die Versionspfade für Core und Scaffold. Danach installiert er das Drupal-Standardprofil mit SQLite und ruft die Startseite per HTTP ab. Ein fehlgeschlagener Download lässt den Job fehlschlagen. [Workflow](.github/workflows/composer-nexus.yml)
+
+Der Test benötigt die Zustimmung zur [Nexus Community Edition EULA](https://links.sonatype.com/products/nxrm/ce-eula). Setze bei Zustimmung unter **Settings → Secrets and variables → Actions → Variables** die Repository-Variable `NEXUS_ACCEPT_EULA` auf `true`. Lokal kannst du denselben Test mit Docker Compose ab 2.24.4 starten:
+
+```bash
+export NEXUS_ACCEPT_EULA=true
+export COMPOSE_FILE=docker-compose.yml:docker/compose.readme.yml
+export COMPOSE_PROJECT_NAME=nexus-readme-test
+docker compose run --rm --build composer-test
+docker compose down -v
+```
+
 Falls eure CI zwingend eine einzige Repository-URL benötigt, beschreibt die Admin-Anleitung auch diesen Aufbau. [Anleitung für eine gemeinsame URL](NEXUS-ADMIN-DE.md)
