@@ -4,21 +4,25 @@ Trage im Projekt zwei Composer-Quellen ein. Die Gruppe `composer-php` bündelt e
 
 ## Schema der Paketquellen
 
+Die Drupal-Demo und GitHub Actions verwenden die Basisdatei zusammen mit dem Override für die beiden Composer-Quellen. [docker-compose.yml](docker-compose.yml) · [docker/compose.readme.yml](docker/compose.readme.yml)
+
 ```mermaid
 flowchart LR
-    project["Projekt (composer.json)"]
+    project["composer-test<br/>Drupal-Demo"]
+    bootstrap["bootstrap"]
     subgraph nexus["Sonatype Nexus"]
         groupRepo["composer-php (group)"]
-        hosted["composer-hosted (hosted)"]
+        hosted["composer-hosted (hosted)<br/>noli42/chosen 3.1.4<br/>ckeditor-plugin/link 4.22.1"]
         drupalProxy["composer-drupal (proxy)"]
         packagistProxy["composer-packagist (proxy)"]
-        groupRepo --> hosted
-        groupRepo --> packagistProxy
+        groupRepo -->|eigene ZIPs| hosted
+        groupRepo -->|z. B. drupal/core| packagistProxy
     end
     project -->|zuerst| groupRepo
-    project -->|falls das Paket fehlt| drupalProxy
+    project -->|bei fehlendem Paket, z. B. drupal/nbsp| drupalProxy
+    bootstrap -.->|lädt beide ZIPs hoch| hosted
     drupalProxy --> drupal["Drupal.org"]
-    packagistProxy --> adapter["Metadatenadapter"] --> packagist["Packagist"]
+    packagistProxy --> adapter["metadata<br/>127.0.0.1:18097"] --> packagist["Packagist"]
 ```
 
 Der Adapter ergänzt die pro Version verkürzt gelieferten Packagist-Metadaten. Ohne ihn erzeugte die Nexus-Gruppe für Drupal Scaffold 11.4.14 einen Archivpfad mit der Version 11.4.9. Composer erhielt beim Download HTTP 404. [Testergebnisse](NEXUS-ADMIN-DE.md#geltungsbereich)
